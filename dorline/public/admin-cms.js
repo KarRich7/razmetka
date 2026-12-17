@@ -23,7 +23,7 @@
     articles:'Создавайте, редактируйте и скрывайте статьи. Каждый абзац задаётся отдельно; кнопки ↑ и ↓ меняют их порядок.',
     gallery:'Выберите источник снимков. В каждом поле изображения можно выбрать файл с компьютера или указать ссылку.',
     calculator:'Эти параметры определяют работу калькулятора. Тарифы в рублях редактируются также в разделе «Цены и тарифы». Формула содержит только поддерживаемые арифметические операции и переменные; произвольный JavaScript не выполняется.',
-    socials:'Пустая ссылка оставляет значок и подпись без перехода. После заполнения адреса ссылка станет активной на выбранных страницах.',
+    socials:'Вставьте адреса своих страниц и нажмите «Сохранить сайт». Пока адрес пуст, на сайте видны значок и подпись.',
     forms:'Настройте доступность формы, тексты, допустимые вложения и их размер. В сообщении об успехе можно использовать {id} для номера заявки.',
     theme:'Цвета, размеры и шрифт применяются ко всему сайту. Для отдельного элемента используйте раздел «Все тексты и блоки».',
     media:'Здесь хранятся загруженные изображения. Их также можно загружать прямо в полях логотипа, галереи и других изображений.',
@@ -31,6 +31,7 @@
   };
   let cms = null, revision = null, currentTab = 'pages', page = 'home', search = '', dirty = false, busy = false, loaded = false;
   const opened = new Set();
+  const socialLinkLabels = { avito: 'Ссылка на Авито', vk: 'Ссылка на ВКонтакте' };
   const editor = $('#cms-editor'), toolbar = $('#cms-toolbar');
   const pathAttr = path => esc(JSON.stringify(path));
   const tabNames = Object.fromEntries(tabs);
@@ -122,7 +123,11 @@
   function contentsHTML(value,path,isItem=false,index=0) {
     let html='';
     if(Array.isArray(value))return branchHTML(value,path,path.at(-1));
-    for(const [key,item] of Object.entries(value || {})){if(['original','originalAttrs'].includes(key))continue;html+=fieldHTML(item,[...path,key],key);}
+    for (const [key, item] of Object.entries(value || {})) {
+      if (['original','originalAttrs'].includes(key)) continue;
+      if (path[0] === 'socials' && key === 'url' && Object.hasOwn(socialLinkLabels, value?.id)) continue;
+      html += fieldHTML(item, [...path, key], key);
+    }
     if(path.at(-1)==='style' || path.at(-1)==='attrs')html+=addPropertyHTML(path);
     if(isItem){const parent=path.slice(0,-1);html+=actionsHTML(parent,index,valueAt(parent)?.length || 0);}
     return html;
@@ -133,6 +138,18 @@
     return available.length?`<div class="cms-inline-add"><select data-cms-property-for="${pathAttr(path)}" aria-label="Добавляемое свойство">${available.map(key=>`<option value="${esc(key)}">${esc(label(key))}</option>`).join('')}</select><button type="button" class="cms-small-button" data-cms-add-property="${pathAttr(path)}">Добавить свойство</button></div>`:'';
   }
   function group(key,title=label(key)) { if(!(key in cms))return `<div class="cms-empty">Настройки этого раздела пока не заданы.</div>`;const value=cms[key];return `<section class="cms-group"><h2>${esc(title)}</h2>${Array.isArray(value)?branchHTML(value,[key],key,false):contentsHTML(value,[key])}</section>`; }
+  function renderSocials() {
+    const fields = Object.entries(socialLinkLabels).map(([id, title]) => {
+      const index = (cms.socials || []).findIndex(item => item.id === id);
+      if (index < 0) return '';
+      const url = cms.socials[index].url || '';
+      return `<label class="cms-field"><span>${title}</span><input type="text" inputmode="url"
+        data-cms-path="${pathAttr(['socials', index, 'url'])}" data-kind="string" value="${esc(url)}"
+        placeholder="https://…" maxlength="3000" spellcheck="false"></label>`;
+    }).join('');
+    if (fields) editor.innerHTML += `<section class="cms-group"><h2>Ссылки на профили</h2>${fields}</section>`;
+    editor.innerHTML += group('socials', 'Подписи и настройки показа');
+  }
   function render() {
     if(!cms)return;
     renderTabs();toolbar.innerHTML='';editor.innerHTML='';
@@ -148,6 +165,7 @@
       editor.innerHTML+=`<section class="cms-group"><h2>${esc(pageNames[page]||page)}</h2>${elements.map((item,index)=>({item,index})).filter(({item})=>!q || JSON.stringify(item).toLowerCase().includes(q)).map(({item,index})=>detailsHTML(item,['pages',page,'elements',index],itemTitle(item,index,'elements'),true,index)).join('') || '<div class="cms-empty">Элементы не найдены</div>'}</section>`;
     }else if(currentTab==='media')renderMedia();
     else if(currentTab==='history')renderHistory();
+    else if(currentTab==='socials')renderSocials();
     else if(currentTab==='advanced'){
       editor.innerHTML+=`<section class="cms-group"><label class="cms-field"><span>Конфигурация сайта</span><textarea id="cms-json" class="cms-json" spellcheck="false">${esc(JSON.stringify(cms,null,2))}</textarea></label><button type="button" class="button secondary" id="cms-apply-json">Применить к черновику</button></section>`;
     }else {editor.innerHTML+=group(currentTab,currentTab==='projects'?'Показ проектов':label(currentTab));if(currentTab==='calculator')editor.innerHTML+=calculatorTestHTML();}

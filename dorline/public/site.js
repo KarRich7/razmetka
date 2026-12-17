@@ -36,7 +36,10 @@
   const navVisible=item=>item.visible!==false && currentCMS.pages?.[item.id]?.enabled!==false;
   const current=location.pathname;
   const active=url=>url===current||(url==='/'&&current==='/index.html')||(url==='/services.html'&&current==='/service.html');
-  const socials=(cms,place)=>(cms.socials||[]).filter(s=>s.enabled!==false&&s[place]!==false&&safeURL(s.url)).map(s=>{
+  const socials=(cms,place)=>(cms.socials||[]).filter(s=>{
+    if (s.enabled === false || s[place] === false) return false;
+    return s.id === 'avito' || s.id === 'vk' || safeURL(s.url);
+  }).map(s=>{
     const icon=safeURL(s.icon,true)?`<img src="${escapeHTML(s.icon)}" alt="" aria-hidden="true">`:'';
     const classes=`social-link social-${escapeHTML(s.id)}`;
     const label=`${icon}<span>${escapeHTML(s.label)}</span>`;
