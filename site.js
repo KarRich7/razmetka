@@ -1,5 +1,5 @@
 (() => {
-  const escapeHTML = value => String(value ?? '').replace(/razmetka/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const safeURL=(value,image=false)=>{if(typeof value!=='string'||!value)return '';try{const u=new URL(value,location.origin);return (image?['http:','https:']:['http:','https:','tel:','mailto:']).includes(u.protocol)?value:'';}catch{return '';}};
   window.safeSiteURL=safeURL;
   window.escapeSiteHTML=escapeHTML;
@@ -108,7 +108,7 @@
     const number=(key,fallback,min,max)=>Math.min(max,Math.max(min,Number(theme[key])||fallback));
     style.setProperty('--cms-container',`${number('containerWidth',1280,320,2200)}px`);style.setProperty('--cms-radius',`${number('radius',8,0,60)}px`);style.setProperty('--cms-header-height',`${number('headerHeight',92,55,200)}px`);
     style.setProperty('--cms-mobile-header',`${number('mobileHeaderHeight',74,50,160)}px`);style.setProperty('--cms-tablet-header',`${number('tabletHeaderHeight',78,50,160)}px`);style.setProperty('--cms-hero-height',`${number('heroHeight',570,280,1400)}px`);style.setProperty('--cms-hero-radius',`${number('heroRadius',18,0,100)}px`);style.setProperty('--cms-hero-overlay',String(Math.min(1,Math.max(0,Number(theme.heroOverlayOpacity??1)))));
-    if (/razmetka/^#[0-9a-f]{6}$/i.test(theme.accent)) {
+    if (/^#[0-9a-f]{6}$/i.test(theme.accent)) {
       const [red,green,blue]=theme.accent.slice(1).match(/../g).map(value=>parseInt(value,16));
       style.setProperty('--accent-ink', red*.299+green*.587+blue*.114 > 144 ? '#151617' : '#fff');
     }
@@ -120,7 +120,7 @@
       const city = element.closest('.page-kicker')?.querySelector('cms-copy');
       if (city) city.hidden = Boolean(settings.serviceRegion);
     });
-    document.querySelectorAll('.contact-phone').forEach(el=>{el.hidden=!settings.phone;if(settings.phone){el.textContent=settings.phone;el.href='tel:'+settings.phone.replace(/razmetka/[^+\d]/g,'');}});
+    document.querySelectorAll('.contact-phone').forEach(el=>{el.hidden=!settings.phone;if(settings.phone){el.textContent=settings.phone;el.href='tel:'+settings.phone.replace(/[^+\d]/g,'');}});
     document.querySelectorAll('.contact-email').forEach(el=>{el.hidden=!settings.email;if(settings.email){el.textContent=settings.email;el.href='mailto:'+settings.email;}});
     for(const name of ['address','hours'])document.querySelectorAll('.contact-'+name).forEach(el=>{el.textContent=settings[name]||'';el.hidden=!settings[name];});
     if(!settings.phone&&!settings.email){const title=document.querySelector('.contact-page-details h2');if(title)title.textContent=cms.labels?.contactAside||'Что указать в заявке';}
