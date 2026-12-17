@@ -1,4 +1,3 @@
-const status = document.getElementById('demo-status');
 const directory = new URL('.', import.meta.url);
 
 function prepareLogin() {
@@ -56,6 +55,9 @@ async function run() {
 }
 
 run().catch(error => {
+  const status = document.createElement('p');
+  status.className = 'demo-error';
   status.setAttribute('role', 'alert');
   status.textContent = error.message || 'Не удалось открыть демо. Перезагрузите страницу.';
+  document.body.prepend(status);
 });

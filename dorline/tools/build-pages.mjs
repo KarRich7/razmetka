@@ -89,7 +89,6 @@ for (const path of ['tools/build-pages.mjs','demo/bootstrap.js','demo/worker.js'
 }
 const version = '?v=' + releaseHash.digest('hex').slice(0, 12);
 const bootstrap = '<script type="module" src="' + prefix + 'demo-bootstrap.js' + version + '"></script>';
-const banner = '<aside class="demo-banner" id="demo-status">Демо · используйте тестовые данные. Изменения хранятся в этом браузере.</aside>';
 for (const path of names) {
   const source = join(publicRoot, path);
   const target = join(output, path);
@@ -106,7 +105,6 @@ for (const path of names) {
     content = content.replace(/<script src="([^"]+)" defer><\/script>/g,
       '<script type="application/json" data-demo-src="$1' + version + '"></script>');
     content = content.replace('</head>', styles + bootstrap + '</head>');
-    content = content.replace(/<body\b[^>]*>/, tag => tag + banner);
   }
   await writeFile(target, content);
 }
