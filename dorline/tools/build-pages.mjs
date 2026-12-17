@@ -1,4 +1,4 @@
-import { randomBytes } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { mkdtemp, mkdir, readdir, readFile, writeFile, copyFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -80,7 +80,15 @@ function rewriteSource(path, content) {
 }
 
 const styles = '<link rel="stylesheet" href="' + prefix + 'demo.css">';
-const bootstrap = '<script type="module" src="' + prefix + 'demo-bootstrap.js"></script>';
+const releaseHash = createHash('sha256');
+for (const path of names.filter(name => /\.(?:html|css|js|json)$/.test(name)).sort()) {
+  releaseHash.update(await readFile(join(publicRoot, path)));
+}
+for (const path of ['tools/build-pages.mjs','demo/bootstrap.js','demo/worker.js','demo/style.css','cms-validation.mjs']) {
+  releaseHash.update(await readFile(join(root, path)));
+}
+const version = '?v=' + releaseHash.digest('hex').slice(0, 12);
+const bootstrap = '<script type="module" src="' + prefix + 'demo-bootstrap.js' + version + '"></script>';
 const banner = '<aside class="demo-banner" id="demo-status">Демо · используйте тестовые данные. Изменения хранятся в этом браузере.</aside>';
 for (const path of names) {
   const source = join(publicRoot, path);
@@ -95,7 +103,8 @@ for (const path of names) {
   else content = rewriteSource(path, content);
   if (path.endsWith('.js')) new Script(content, { filename: path });
   if (path.endsWith('.html') && path !== 'motion.html') {
-    content = content.replace(/<script src="([^"]+)" defer><\/script>/g, '<script type="application/json" data-demo-src="$1"></script>');
+    content = content.replace(/<script src="([^"]+)" defer><\/script>/g,
+      '<script type="application/json" data-demo-src="$1' + version + '"></script>');
     content = content.replace('</head>', styles + bootstrap + '</head>');
     content = content.replace(/<body\b[^>]*>/, tag => tag + banner);
   }
