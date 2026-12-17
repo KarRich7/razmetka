@@ -1,0 +1,15 @@
+.demo-banner {
+  margin: 0;
+  padding: 8px max(16px, 4vw);
+  text-align: center;
+  background: #e8ebee;
+  color: #333b43;
+  font: 500 13px/1.45 Onest, Arial, sans-serif;
+}
+
+.demo-banner[role="alert"] {
+  background: #f9ded8;
+  color: #741f18;
+}
+
+:has(.login-screen) .login-screen { min-height: calc(100dvh - 35px); }

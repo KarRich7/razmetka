@@ -1,0 +1,7 @@
+window.siteData.then(data=>{
+  const target=document.getElementById('custom-page');const slug=new URLSearchParams(location.search).get('slug');const page=(data.cms?.customPages||[]).find(p=>p.slug===slug&&p.enabled!==false);
+  if(!page){target.textContent='Страница не найдена';document.title='Страница не найдена';return;}
+  document.title=page.title;document.querySelector('meta[name=description]').content=page.description||'';
+  const heading=document.createElement('h1');heading.textContent=page.title;target.append(heading);
+  for(const block of page.blocks||[]){if(block.enabled===false)continue;const section=document.createElement('section');section.className='custom-page-block';if(block.title){const h=document.createElement('h2');h.textContent=block.title;section.append(h);}if(block.text){const p=document.createElement('p');p.textContent=block.text;section.append(p);}if(block.type==='image'&&window.safeSiteURL(block.image,true)){const img=document.createElement('img');img.src=block.image;img.alt=block.title||'';img.loading='lazy';section.append(img);}if(block.type==='cta'&&window.safeSiteURL(block.url)){const a=document.createElement('a');a.href=block.url;a.className='button button-yellow';a.textContent=block.label||'Подробнее';section.append(a);}for(const [key,value]of Object.entries(block.style||{}))section.style[key]=value;target.append(section);}
+}).catch(()=>{document.getElementById('custom-page').textContent='Не удалось загрузить страницу.';});

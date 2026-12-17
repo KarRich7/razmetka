@@ -1,0 +1,8 @@
+.motion-section{background:#eceeec;padding:95px 0}
+.motion-layout{display:grid;grid-template-columns:minmax(250px,.8fr) minmax(0,1.4fr);gap:7%;align-items:center}
+.motion-copy h2{font-size:clamp(36px,4vw,59px);margin:24px 0}
+.motion-copy p{color:var(--muted);font-size:14px;line-height:1.8;max-width:410px;margin:0 0 28px}
+.motion-frame{background:white;border:0;box-shadow:0 18px 50px #11131612;overflow:hidden;container-type:inline-size}
+.motion-frame iframe{border:0;display:block;width:100%;height:calc(100cqw / 1.96 + 70px)}
+@container (max-width:700px){.motion-frame iframe{height:calc(100cqw / 1.5 + 70px)}}
+@media(max-width:760px){.motion-section{padding:75px 0}.motion-layout{grid-template-columns:1fr;gap:32px}.motion-copy h2{font-size:38px}}

@@ -1,0 +1,304 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Техника для дорожной разметки</title><link rel="stylesheet" href="/razmetka/style.css">
+  <style>
+    body { padding: clamp(12px,3vw,40px); max-width: 1330px; margin: auto; }
+    .equipment-heading { margin: 0 0 24px; }
+    .equipment-heading a { color: var(--muted); font-size: 15px; }
+    .equipment-heading h1 { font-size: clamp(30px,3.8vw,52px); margin-top: 16px; }
+    .embedded .equipment-heading { display: none; }
+    body.embedded { padding: 0; }
+    .stage {
+      isolation: isolate;
+      position: relative;
+      aspect-ratio: 1.96 / 1;
+      width: 100%;
+      overflow: hidden;
+      border-radius: var(--panel-radius);
+      background: #fff;
+      color: #191b20;
+      cursor: pointer;
+      outline-offset: 6px;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .stage:focus-visible { outline: 3px solid var(--focus); }
+    .stage::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 9%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent 4%, #d6d8db85 20%, #d6d8db85 80%, transparent 96%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .vignette {
+      position: absolute; z-index: 0; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg, #fff 0%, #fff 70%, #f8f8f8 100%);
+    }
+    .vehicle {
+      position: absolute;
+      bottom: 9.1%;
+      left: 8%;
+      width: 84%;
+      z-index: 1;
+      transform: translate3d(0,0,0);
+      will-change: transform;
+      pointer-events: none;
+      user-select: none;
+    }
+    .vehicle > img, .machine > img { display: block; width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; }
+    .vehicle::before, .machine::before {
+      content: ""; position: absolute; z-index: -1; left: 8%; right: 5%; bottom: .3%; height: 8%;
+      border-radius: 50%; background: #1b1c2030; filter: blur(16px); transform: scaleY(.5);
+    }
+    .machine::before { left: 2%; right: 6%; height: 10%; filter: blur(13px); }
+    .wheel {
+      position: absolute; display: block; height: auto; pointer-events: none; -webkit-user-drag: none;
+      transform-origin: 50% 50%; will-change: transform;
+    }
+    /* The original PNG's tire outlines were circle-fitted from its alpha edge:
+       front axle (328.0, 732.9), rear axle (1459.0, 732.2), radius ~135px,
+       in the 1774x887 source image. Match those, rather than guessing axle
+       locations from the rim artwork. The SVG's physical edge is r=145/300. */
+    .vehicle .wheel-model {
+      position: absolute; display: block; width: 15.8%; aspect-ratio: 1;
+      top: 66.83%; pointer-events: none; user-select: none;
+      -webkit-user-drag: none; overflow: visible;
+    }
+    .vehicle .wheel-model.front { left: 10.59%; }
+    .vehicle .wheel-model.rear { left: 74.35%; }
+    .vehicle .wheel-model svg { display: block; width: 100%; height: 100%; }
+    .machine .wheel.big { width: 13.672%; left: 56.64%; top: 61.52%; transform-origin: 54.286% 56.19%; }
+    .machine .wheel.caster { width: 3.906%; left: 8.14%; top: 80.08%; transform-origin: 50% 53%; }
+    .machine {
+      position: absolute;
+      width: 40%;
+      bottom: 9.2%;
+      left: 32%;
+      z-index: 2;
+      transform: translate3d(220%,0,0);
+      will-change: transform;
+      pointer-events: none;
+      user-select: none;
+    }
+    /* Motion and wheel angles are advanced together by requestAnimationFrame below.
+       This avoids arbitrary wheel speeds drifting away from actual travel distance. */
+    canvas#dust { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+    .stage-label {
+      position: absolute; z-index: 4; left: 24px; top: 22px; display: inline-flex;
+      align-items: center; gap: 9px; background: #111316; color: #fff;
+      border-radius: 8px; padding: 9px 13px; font-size: 14px; font-weight: 530;
+    }
+    .stage-label i { width: 8px; height: 8px; border-radius: 50%; background: var(--strong); }
+    .controls { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+    @media (max-width: 700px) {
+      .equipment-heading { margin: 10px 0 20px; }
+      .stage { aspect-ratio: 1.5 / 1; }
+      .vehicle { width: 98%; left: 1%; bottom: 10%; }
+      .machine { width: 62%; left: 19%; bottom: 10%; }
+      .stage-label { left: 12px; top: 10px; padding: 6px 9px; font-size: 11px; }
+      .controls .button { font-size: 14px; flex-grow: 1; padding-inline: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="equipment-heading">
+      <a class="simple-link" href="/razmetka/">‹ На главную</a>
+      <h1>Техника для разметки</h1>
+    </header>
+    <section class="stage" id="stage" tabindex="0" role="button" aria-label="Запустить анимацию: Ларгус уезжает, красильный аппарат приезжает">
+      <div class="vignette"></div>
+      <div class="vehicle" id="vehicle">
+        <img src="motion-assets/largus.png" alt="Лада Ларгус с логотипом Разметка 59 и оборудованием на крыше" draggable="false">
+        <div class="wheel-model front" data-wheel="front" aria-hidden="true"></div>
+        <div class="wheel-model rear" data-wheel="rear" aria-hidden="true"></div>
+      </div>
+      <div class="machine" id="machine">
+        <img src="motion-assets/marking-machine.png" alt="Аппарат для нанесения дорожной разметки" draggable="false">
+        <img class="wheel big" src="motion-assets/machine-wheel-centered.png" alt="" aria-hidden="true" draggable="false">
+        <img class="wheel caster" src="motion-assets/machine-caster-hub.png" alt="" aria-hidden="true" draggable="false">
+      </div>
+      <canvas id="dust" aria-hidden="true"></canvas>
+      <div class="stage-label"><i></i><span id="stageStatus">Нажмите или наведите</span></div>
+    </section>
+    <div class="controls">
+      <button class="button button-yellow" id="play" type="button"><span>Показать технику</span><i class="road-mark" aria-hidden="true"></i></button>
+      <button class="button button-plain" id="reset" type="button">Сначала</button>
+    </div>
+  </main>
+  <script src="motion-assets/largus-wheel-model.js"></script><script>    (() => {
+      document.body.classList.toggle('embedded', window.parent !== window);
+      const stage = document.getElementById('stage');
+      const car = document.getElementById('vehicle');
+      const machine = document.getElementById('machine');
+      for (const wheel of car.querySelectorAll('.wheel-model')) {
+        wheel.innerHTML = makeLargusWheelModel(wheel.dataset.wheel);
+      }
+      const carWheelParts = [...car.querySelectorAll('.wheel-model [data-spin]')];
+      const machineBigWheel = machine.querySelector('.wheel.big');
+      const machineCaster = machine.querySelector('.wheel.caster');
+      const canvas = document.getElementById('dust');
+      const ctx = canvas.getContext('2d');
+      const status = document.getElementById('stageStatus');
+      const play = document.getElementById('play');
+      const resetButton = document.getElementById('reset');
+      const preference = matchMedia('(prefers-reduced-motion: reduce)');
+      let reduceMotion = preference.matches;
+      preference.addEventListener('change', event => { reduceMotion = event.matches; reset(); });
+      let particles = [], state = 'idle', triggerMode = 'hover', started = 0, lastFrame = 0, frameId = 0, finishTimer = 0;
+      let width = 0, height = 0;
+
+      const clamp01 = n => Math.max(0, Math.min(1, n));
+      const easeInQuad = u => u * u;
+      const easeOutCubic = u => 1 - Math.pow(1 - u, 3);
+
+      // Source-image tire radii, in pixels. One radian of rotation = one tire
+      // radius of travel (rolling without slipping: distance = radius * angle).
+      // Do not animate wheel rotation separately from the body's translation.
+      function updateRolling(t) {
+        const carWidth = car.getBoundingClientRect().width;
+        const machineWidth = machine.getBoundingClientRect().width;
+        const carTravel = -1.35 * carWidth * easeInQuad(clamp01((t - .3) / 2.45));
+        const machineStart = 2.2 * machineWidth;
+        const machineX = machineStart * (1 - easeOutCubic(clamp01((t - 2.95) / 2.3)));
+        const machineTravel = machineX - machineStart;
+
+        car.style.transform = `translate3d(${carTravel}px,0,0)`;
+        machine.style.transform = `translate3d(${machineX}px,0,0)`;
+
+        // The independent model's rendered tire radius is 135.5 source pixels.
+        const carAngle = carTravel / (carWidth * (135.5 / 1774));
+        const machineAngle = machineTravel / (machineWidth * (170 / 1536));
+        const casterAngle = machineTravel / (machineWidth * (78 / 1536));
+        const modelRotation = `rotate(${carAngle * 180 / Math.PI} 150 150)`;
+        for (const part of carWheelParts) part.setAttribute('transform', modelRotation);
+        machineBigWheel.style.transform = `rotate(${machineAngle}rad)`;
+        machineCaster.style.transform = `rotate(${casterAngle}rad)`;
+      }
+
+      function resize() {
+        const rect = stage.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = rect.width; height = rect.height;
+        canvas.width = Math.ceil(width * dpr);
+        canvas.height = Math.ceil(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function wheelPosition(element, xRatio, yRatio) {
+        const s = stage.getBoundingClientRect();
+        const r = element.getBoundingClientRect();
+        return { x: r.left - s.left + r.width * xRatio, y: r.top - s.top + r.height * yRatio };
+      }
+
+      function puff(point, amount, strength) {
+        for (let i = 0; i < amount; i++) {
+          const s = strength * (.7 + Math.random() * .7);
+          particles.push({
+            x: point.x + (Math.random() - .5) * 12,
+            y: point.y + (Math.random() - .5) * 7,
+            vx: (30 + Math.random() * 95) * s,
+            vy: -(18 + Math.random() * 55) * s,
+            radius: (7 + Math.random() * 13) * Math.max(.65, width / 950),
+            life: .58 + Math.random() * .55, age: 0,
+            shade: Math.random() > .48 ? '147,137,122' : '174,163,147'
+          });
+        }
+        if (particles.length > 145) particles.splice(0, particles.length - 145);
+      }
+
+      function draw(now) {
+        if (state !== 'playing' && particles.length === 0) { frameId = 0; return; }
+        const dt = Math.min(.042, Math.max(.001, (now - lastFrame) / 1000 || .016));
+        lastFrame = now;
+        const t = (now - started) / 1000;
+        ctx.clearRect(0, 0, width, height);
+
+        if (state === 'playing' && !reduceMotion) updateRolling(t);
+
+        if (!reduceMotion && state === 'playing') {
+          if (t > .62 && t < 2.62) {
+            puff(wheelPosition(car, .84, .97), Math.random() < .65 ? 4 : 3, 1.5);
+            if (Math.random() < .55) puff(wheelPosition(car, .19, .97), 2, .9);
+          }
+          if (t > 3.07 && t < 5.12) {
+            puff(wheelPosition(machine, .67, .89), Math.random() < .72 ? 3 : 2, .85);
+          }
+        }
+        particles = particles.filter(p => p.age < p.life);
+        for (const p of particles) {
+          p.age += dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vx *= Math.pow(.975, dt * 60);
+          p.vy += 22 * dt;
+          p.radius += dt * 15;
+          const progress = Math.min(1, p.age / p.life);
+          const opacity = .18 * Math.pow(1 - progress, 1.5);
+          const haze = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius);
+          haze.addColorStop(0, 'rgba(' + p.shade + ',' + opacity + ')');
+          haze.addColorStop(.45, 'rgba(' + p.shade + ',' + (opacity * .46) + ')');
+          haze.addColorStop(1, 'rgba(' + p.shade + ',0)');
+          ctx.beginPath();
+          ctx.fillStyle = haze;
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        frameId = requestAnimationFrame(draw);
+      }
+
+      function clearAnimation() {
+        clearTimeout(finishTimer);
+        if (frameId) cancelAnimationFrame(frameId);
+        frameId = 0;
+        particles = [];
+        ctx.clearRect(0, 0, width, height);
+        stage.classList.remove('playing');
+        car.style.transform = '';
+        machine.style.transform = '';
+        for (const part of carWheelParts) part.removeAttribute('transform');
+        machineBigWheel.style.transform = '';
+        machineCaster.style.transform = '';
+      }
+
+      function reset() {
+        clearAnimation();
+        state = 'idle';
+        status.textContent = 'Нажмите или наведите';
+        play.querySelector('span').textContent = 'Показать технику';
+      }
+
+      function start(mode = 'button') {
+        if (state === 'playing') return;
+        clearAnimation();
+        triggerMode = mode;
+        state = 'playing';
+        started = lastFrame = performance.now();
+        status.textContent = 'Разметка в движении';
+        play.querySelector('span').textContent = 'Повторить';
+        stage.classList.add('playing');
+        if (reduceMotion) updateRolling(5.25);
+        frameId = requestAnimationFrame(draw);
+        finishTimer = setTimeout(() => {
+          state = 'arrived';
+          status.textContent = 'Готово к нанесению разметки';
+        }, reduceMotion ? 50 : 5400);
+      }
+
+      stage.addEventListener('pointerenter', e => {
+        if (e.pointerType === 'mouse' && state === 'idle') start('hover');
+      });
+      stage.addEventListener('pointerleave', e => {
+        if (e.pointerType === 'mouse' && triggerMode === 'hover') reset();
+      });
+      stage.addEventListener('click', () => { if (state === 'playing') return; if (state === 'arrived') reset(); start('click'); });
+      stage.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (state === 'arrived') reset(); start('keyboard'); }
+      });
+      play.addEventListener('click', () => { if (state === 'playing' || state === 'arrived') reset(); start('button'); });
+      resetButton.addEventListener('click', reset);
+      window.addEventListener('resize', resize);
+      document.addEventListener('visibilitychange', () => { if (document.hidden) reset(); });
+      resize();
+    })();
+</script></body></html>
