@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { once } from 'node:events';
+import { Script } from 'node:vm';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const publicRoot = join(root, 'public');
@@ -72,8 +73,8 @@ const rewriteJSON = value => {
 
 function rewriteSource(path, content) {
   const rootLiteralIsURL = ['site.js', 'cms-client.js'].includes(path) || path.endsWith('.html');
-  return content.replace(/(["'`(])(\/(?!\/)[\w/.?&=%#-]*)/g, (original, quote, source) => {
-    if (source === '/' && !rootLiteralIsURL) return original;
+  return content.replace(/(["'`]|url\()(\/(?!\/)[\w/.?&=%#-]*)/g, (original, quote, source, offset) => {
+    if (source === '/' && (!rootLiteralIsURL || content[offset + original.length] !== quote)) return original;
     return quote + relocate(source);
   });
 }
@@ -92,6 +93,7 @@ for (const path of names) {
   let content = await readFile(source, 'utf8');
   if (path.endsWith('.json')) content = JSON.stringify(rewriteJSON(JSON.parse(content)));
   else content = rewriteSource(path, content);
+  if (path.endsWith('.js')) new Script(content, { filename: path });
   if (path.endsWith('.html') && path !== 'motion.html') {
     content = content.replace(/<script src="([^"]+)" defer><\/script>/g, '<script type="application/json" data-demo-src="$1"></script>');
     content = content.replace('</head>', styles + bootstrap + '</head>');
