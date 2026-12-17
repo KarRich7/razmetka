@@ -1,0 +1,1 @@
+{"name":"dorline","version":"1.0.0","private":true,"type":"module","scripts":{"start":"node server.mjs","admin:password":"node tools/set-admin-password.mjs"},"engines":{"node":">=24"}}

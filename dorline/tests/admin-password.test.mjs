@@ -1,0 +1,9 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {mkdtempSync,rmSync} from 'node:fs';import {tmpdir} from 'node:os';import {join,resolve,sep} from 'node:path';import {DatabaseSync} from 'node:sqlite';import {scryptSync} from 'node:crypto';import {setAdminPassword} from '../tools/set-admin-password.mjs';
+test('local password setup hashes passwords, preserves content, revokes sessions and rejects short input',()=>{
+ const path=mkdtempSync(join(tmpdir(),'razmetka-password-'));try{
+  const db=new DatabaseSync(join(path,'dorline.sqlite'));db.exec("CREATE TABLE config(key TEXT PRIMARY KEY,value TEXT NOT NULL);CREATE TABLE sessions(token TEXT PRIMARY KEY);INSERT INTO sessions VALUES('old-session');INSERT INTO config VALUES('cms','{\"keep\":true}');");
+  assert.throws(()=>setAdminPassword(path,'short'),/12/);assert.equal(db.prepare('SELECT count(*) AS n FROM sessions').get().n,1);
+  const password='test-only-unique-password';setAdminPassword(path,password);let stored=JSON.parse(db.prepare("SELECT value FROM config WHERE key='adminPassword'").get().value);assert.equal(stored.hash,scryptSync(password,stored.salt,64).toString('hex'));assert.ok(!JSON.stringify(stored).includes(password));assert.equal(db.prepare('SELECT count(*) AS n FROM sessions').get().n,0);assert.equal(db.prepare("SELECT value FROM config WHERE key='cms'").get().value,'{"keep":true}');
+  const first=stored.salt;setAdminPassword(path,'another-test-only-password');stored=JSON.parse(db.prepare("SELECT value FROM config WHERE key='adminPassword'").get().value);assert.notEqual(stored.salt,first);assert.equal(stored.hash,scryptSync('another-test-only-password',stored.salt,64).toString('hex'));db.close();
+ }finally{assert.ok(resolve(path).startsWith(resolve(tmpdir())+sep+'razmetka-password-'));rmSync(path,{recursive:true,force:true});}
+});

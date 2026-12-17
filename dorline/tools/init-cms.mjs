@@ -1,0 +1,18 @@
+import {DatabaseSync} from 'node:sqlite';
+import {createCMSStore} from '../cms-backend.mjs';
+import {fileURLToPath} from 'node:url';
+import {resolve,dirname,join} from 'node:path';
+import {existsSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
+const db=new DatabaseSync(join(root,'data','dorline.sqlite'));
+const get=key=>{const row=db.prepare('SELECT value FROM config WHERE key=?').get(key);return row?JSON.parse(row.value):null;};
+const set=(key,value)=>db.prepare('INSERT INTO config(key,value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').run(key,JSON.stringify(value));
+const signature=()=>createHash('sha256').update(JSON.stringify({password:get('adminPassword'),settings:get('settings'),projects:get('projects'),prices:get('prices'),leads:db.prepare('SELECT * FROM leads ORDER BY id').all()})).digest('hex');
+const before=signature();
+const backup=join(root,'data','content-before-cms.json');
+if(!existsSync(backup))writeFileSync(backup,JSON.stringify(Object.fromEntries(['settings','services','faq','prices','projects'].map(k=>[k,get(k)])),null,2));
+const store=createCMSStore({db,get,set,root});const {cms,revision}=store.read();
+if(signature()!==before)throw Error('Existing account/customer data changed');
+console.log(JSON.stringify({revision,pages:Object.keys(cms.pages),elements:Object.values(cms.pages).reduce((n,p)=>n+p.elements.length,0),services:cms.services.length,articles:cms.articles.length,socials:cms.socials.map(s=>({id:s.id,hasURL:!!s.url})),legacyDataUnchanged:true}));
+db.close();

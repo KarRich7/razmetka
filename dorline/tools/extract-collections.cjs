@@ -1,0 +1,10 @@
+const fs=require('node:fs');
+const vm=require('node:vm');
+const raw=fs.readFileSync('public/service.js','utf8');
+const serviceDetails=vm.runInNewContext(raw.split('const setText=')[0]+';details');
+const decode=s=>s.replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').trim();
+const html=fs.readFileSync('public/articles.html','utf8');
+const articles=[...html.matchAll(/<article class="article-content" id="([^"]+)">([\s\S]*?)<\/article>/g)].map(([_,id,body],order)=>({id,title:decode(body.match(/<h2>([\s\S]*?)<\/h2>/)[1]),kicker:decode(body.match(/<small>([\s\S]*?)<\/small>/)[1]),summary:'',paragraphs:[...body.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(x=>decode(x[1])),enabled:true,order}));
+const summaries=[...html.matchAll(/<article class="article-card">([\s\S]*?)<\/article>/g)].map(x=>decode(x[1].match(/<p>([\s\S]*?)<\/p>/)[1]));
+articles.forEach((a,i)=>a.summary=summaries[i]||'');
+fs.writeFileSync('public/collections-defaults.json',JSON.stringify({serviceDetails,articles},null,2)+'\n');

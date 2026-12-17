@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Свяжитесь с Разметкой 59: отправьте задачу, план или фотографии объекта для расчёта работ.">
+  <title>Контакты и заявка — Разметка 59</title>
+  <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/redesign.css"><link rel="stylesheet" href="/content.css">
+  <script src="/icons.js" defer></script><script src="/site.js" defer></script><script src="/cms-client.js" defer></script><script src="/lead-form.js" defer></script><script src="/contacts.js" defer></script>
+</head>
+<body data-cms-id="contacts-e1">
+  <a class="skip" href="#main" data-cms-id="contacts-e2"><cms-copy data-cms-id="contacts-e3">Перейти к содержимому</cms-copy></a>
+  <div id="site-header"></div>
+  <main class="page-main" id="main" data-cms-id="contacts-e4">
+    <div class="wrap" data-cms-id="contacts-e5">
+      <header class="page-heading" data-cms-id="contacts-e6">
+        <div class="page-kicker" data-cms-id="contacts-e7" hidden><cms-copy data-cms-id="contacts-e8">Заявка на расчёт</cms-copy></div>
+        <h1 data-cms-id="contacts-e9"><cms-copy data-cms-id="contacts-e10">Заявка на расчёт</cms-copy></h1>
+        <p id="lead-intro" data-cms-id="contacts-e11"><cms-copy data-cms-id="contacts-e12"></cms-copy></p>
+      </header>
+      <div class="page-grid contacts-page-grid" data-cms-id="contacts-e13">
+        
+        <form id="lead-form" class="lead-form" data-cms-id="contacts-e28">
+          <p id="callback-object" class="callback-object" hidden data-cms-id="contacts-e90"></p>
+          <div id="attached-estimate" class="attached-estimate" hidden data-cms-id="contacts-e31"></div>
+          <h2 class="contact-heading" data-cms-id="contacts-e92"><cms-copy data-cms-id="contacts-e93">Как с вами связаться?</cms-copy></h2>
+          <div class="field-grid request-contacts" data-cms-id="contacts-e89">
+            <label data-cms-id="contacts-e33"><cms-copy data-cms-id="contacts-e34">Ваше имя</cms-copy><input name="name" required maxlength="120" autocomplete="name" placeholder="Как к вам обращаться" data-cms-id="contacts-e35"></label>
+            <label data-cms-id="contacts-e36"><cms-copy data-cms-id="contacts-e37">Телефон</cms-copy><input name="phone" required maxlength="40" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" data-cms-id="contacts-e38"></label>
+            <label class="request-email" hidden data-cms-id="contacts-e39"><cms-copy data-cms-id="contacts-e40">Email </cms-copy><small data-cms-id="contacts-e41"><cms-copy data-cms-id="contacts-e42">необязательно</cms-copy></small><input name="email" type="email" maxlength="200" autocomplete="email" placeholder="mail@company.ru" data-cms-id="contacts-e43"></label>
+          </div>
+          <label class="upload" data-cms-id="contacts-e51">
+            <input type="file" id="files" accept="image/jpeg,image/png,image/webp,application/pdf" multiple data-cms-id="contacts-e52">
+            <span aria-hidden="true" data-cms-id="contacts-e53"><i data-icon="upload" data-cms-id="contacts-e91"></i><cms-copy data-cms-id="contacts-e54"></cms-copy></span>
+            <strong data-cms-id="contacts-e55"><cms-copy data-cms-id="contacts-e56">Прикрепить фото или план</cms-copy></strong>
+            <small data-cms-id="contacts-e57"><cms-copy data-cms-id="contacts-e58">До 3 файлов JPG, PNG, WebP или PDF, до 5 МБ каждый</cms-copy></small>
+          </label>
+          <div id="file-list" class="file-list" data-cms-id="contacts-e59"></div>
+          <p id="file-error" class="field-error" role="alert" hidden data-cms-id="contacts-e97"></p>
+          <details class="request-details" data-cms-id="contacts-e98">
+            <summary id="lead-details-heading" data-cms-id="contacts-e29"><cms-copy data-cms-id="contacts-e30">Добавить подробности</cms-copy></summary>
+          <div class="field-grid request-object-fields" data-cms-id="contacts-e32">
+            <label data-cms-id="contacts-e70"><cms-copy data-cms-id="contacts-e71">
+              Город или адрес объекта
+              </cms-copy><input name="location" maxlength="180" placeholder="Например, город и улица" data-cms-id="contacts-e72">
+            </label>
+            <label data-cms-id="contacts-e44"><cms-copy data-cms-id="contacts-e45">Тип объекта</cms-copy><select name="service" id="lead-service" data-cms-id="contacts-e46"><option data-cms-id="contacts-e47">Общая консультация</option></select></label>
+            <label class="wide" hidden data-cms-id="contacts-e94"><cms-copy data-cms-id="contacts-e95">Какой объект?</cms-copy><input id="custom-service" maxlength="150" placeholder="Например, школьный двор" disabled data-cms-id="contacts-e96"></label>
+          </div>
+          <fieldset class="request-scope" data-cms-id="contacts-e73">
+            <legend data-cms-id="contacts-e74"><cms-copy data-cms-id="contacts-e75">Что нужно сделать?</cms-copy></legend>
+            <div class="request-options" data-cms-id="contacts-e76">
+              <label data-cms-id="contacts-e77"><input type="radio" name="scope" value="new" data-cms-id="contacts-e78"><span data-cms-id="contacts-e79"><cms-copy data-cms-id="contacts-e80">Нанести впервые</cms-copy></span></label>
+              <label data-cms-id="contacts-e81"><input type="radio" name="scope" value="refresh" data-cms-id="contacts-e82"><span data-cms-id="contacts-e83"><cms-copy data-cms-id="contacts-e84">Обновить</cms-copy></span></label>
+              <label data-cms-id="contacts-e85"><input type="radio" name="scope" value="relayout" data-cms-id="contacts-e86"><span data-cms-id="contacts-e87"><cms-copy data-cms-id="contacts-e88">Изменить схему</cms-copy></span></label>
+            </div>
+          </fieldset>
+          <label data-cms-id="contacts-e48"><cms-copy data-cms-id="contacts-e49">Комментарий</cms-copy><textarea name="message" maxlength="4000" rows="2" placeholder="Например, въезд должен оставаться открытым" data-cms-id="contacts-e50"></textarea></label>
+          </details>
+          <label class="consent" data-cms-id="contacts-e60"><input name="consent" type="checkbox" required data-cms-id="contacts-e61"><span data-cms-id="contacts-e62"><cms-copy data-cms-id="contacts-e63">Согласен на обработку персональных данных для ответа на обращение.</cms-copy></span></label>
+          <button class="button button-yellow submit" type="submit" id="lead-submit" disabled data-cms-id="contacts-e64"><cms-copy data-cms-id="contacts-e65">Отправить заявку </cms-copy><span data-cms-id="contacts-e66" class="road-mark" aria-hidden="true"><cms-copy data-cms-id="contacts-e67"></cms-copy></span></button>
+          <div id="form-message" class="form-message" role="status" aria-live="polite" data-cms-id="contacts-e68"></div>
+        </form><aside class="page-aside contact-page-details" data-cms-id="contacts-e14">
+          <h2 data-cms-id="contacts-e15"><cms-copy data-cms-id="contacts-e16">Контакты</cms-copy></h2>
+          <p data-cms-id="contacts-e22"><cms-copy data-cms-id="contacts-e23">Если прикладываете фото, снимите площадку целиком и покрытие вблизи.</cms-copy></p>
+          <div class="contact-details" data-cms-id="contacts-e17">
+            <a class="contact-phone" hidden data-cms-id="contacts-e18"></a>
+            <a class="contact-email" hidden data-cms-id="contacts-e19"></a>
+            <span class="contact-address" hidden data-cms-id="contacts-e20"></span>
+            <span class="contact-hours" hidden data-cms-id="contacts-e21"></span>
+            <span class="service-region" hidden data-cms-id="contacts-e69"></span>
+          </div>
+          <a class="text-link" href="/calculator.html" data-cms-id="contacts-e24"><cms-copy data-cms-id="contacts-e25">Открыть калькулятор </cms-copy><b data-cms-id="contacts-e26" class="road-mark" aria-hidden="true"><cms-copy data-cms-id="contacts-e27"></cms-copy></b></a>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>
