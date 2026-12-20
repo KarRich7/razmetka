@@ -1,4 +1,4 @@
-import {adminRoute,decodeFile,json,hydrate,raw} from './shared.js';
+import {adminRoute,decodeFile,json,hydrate,raw,repo,branch,decode} from './shared.js?v=3342bc4cc5bc';
 import {failure} from './demo-validation.js';
 const base = new URL(self.registration.scope);
 const stamp = () => new Date().toISOString();
@@ -12,15 +12,33 @@ const scopes = new Map([
 const pages = { '': 'home', 'index.html': 'home', 'services.html': 'services', 'projects.html': 'projects',
   'calculator.html': 'calculator', 'contacts.html': 'contacts', 'articles.html': 'articles', 'service.html': 'service' };
 
-let latest, checking, checkedAt=0;
+let latest, checking, checkedAt=0, retryAt=0;
+async function readPublished(){
+  // Raw branch URLs can stay cached for five minutes after a commit.
+  const read=url=>fetch(url,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(3500)});
+  if(Date.now()>retryAt){
+    try{
+      const response=await read(repo+'/contents/site.json?ref='+branch+'&t='+Math.floor(Date.now()/10000));
+      const remaining=response.headers.get('x-ratelimit-remaining');
+      if(response.status===403 || response.status===429 || (remaining!==null && Number(remaining)<12)){
+        retryAt=Math.max(Date.now()+60000,Number(response.headers.get('x-ratelimit-reset') || 0)*1000);
+      }
+      if(response.ok){
+        const body=await response.json();
+        return body.content?decode(body.content):body;
+      }
+    }catch{retryAt=Date.now()+60000;}
+  }
+  const fallback=await read(raw+'site.json');
+  if(!fallback.ok)throw Error('Нет связи с GitHub');
+  return fallback.json();
+}
 async function sync(){
   if(Date.now()-checkedAt<5000)return;
   if(checking)return checking;
   checking=(async()=>{
     try{
-      const response=await fetch(raw+'site.json?t='+Math.floor(Date.now()/5000),{cache:'no-store',signal:AbortSignal.timeout(3500)});
-      if(!response.ok)return;
-      const record=await response.json();
+      const record=await readPublished();
       if(!Number.isSafeInteger(record.version) || latest?.version>=record.version)return;
       await transact(true,state=>{if(!state.published || state.published.version<record.version)state.published=record;});
       latest=record;
