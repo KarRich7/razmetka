@@ -99,11 +99,52 @@
   const legacy={calculator:'/razmetka/calculator.html',contacts:'/razmetka/contacts.html',services:'/razmetka/services.html',projects:'/razmetka/projects.html'};if(current==='/razmetka/'&&legacy[location.hash.slice(1)])location.replace(legacy[location.hash.slice(1)]);
   const loading=document.querySelector('main');
   loading.setAttribute('aria-busy','true');
-  window.siteData=fetch('/razmetka/api/public',{cache:'no-store'}).then(response=>{if(!response.ok)throw Error('Сервер недоступен');return response.json();}).finally(()=>loading.removeAttribute("aria-busy"));
+  const previewKey=new URLSearchParams(location.search).get('preview');
+  const getDraft=data=>{
+    if(!/^preview-[\da-f-]{36}$/.test(previewKey))return data;
+    const draft=JSON.parse(sessionStorage.getItem(previewKey) || 'null');
+    if(!draft)return data;
+    const active=items=>items.filter(s=>s.enabled!==false).sort((a,b)=>a.order-b.order);
+    window.sitePreview=true;
+    const badge=document.createElement('span');
+    badge.textContent='Предпросмотр';
+    badge.style.cssText='position:fixed;bottom:12px;left:12px;z-index:1000;background:#17191c;color:white;border-radius:10px;padding:8px 14px;font:14px Arial;pointer-events:none';
+    document.body.append(badge);
+    document.addEventListener('submit',e=>{if(e.target.id!=='calc-form'){e.preventDefault();e.stopImmediatePropagation();badge.textContent='Предпросмотр · отправка отключена';}},true);
+    return {...data,cms:draft,services:active(draft.services),faq:active(draft.faq)};
+  };
+  window.siteData=fetch('/razmetka/api/public',{cache:'no-store'}).then(response=>{if(!response.ok)throw Error('Сервер недоступен');return response.json();}).then(getDraft).finally(()=>loading.removeAttribute("aria-busy"));
   window.siteData.then(data=>{
+    if(data.version && !window.sitePreview){
+      let editing=false,checking=false;
+      document.addEventListener('input',event=>{if(event.target.closest('form'))editing=true;});
+      async function refresh(){
+        if(document.hidden || checking || document.querySelector('dialog[open]'))return;
+        checking=true;
+        try{
+          const response=await fetch('/razmetka/api/version',{cache:'no-store'});
+          if(!response.ok)return;
+          const {version}=await response.json();
+          if(!version || data.version===version)return;
+          if(!editing){location.reload();return;}
+          if(document.getElementById('update-site'))return;
+          const button=document.createElement('button');
+          button.id='update-site';button.className='button button-yellow';
+          button.style.cssText='position:fixed;bottom:16px;right:16px;z-index:1000';
+          button.textContent='Сайт обновился · Обновить';
+          button.onclick=()=>{if(confirm('Обновить страницу и сбросить введённые данные?'))location.reload();};
+          document.body.append(button);
+        }catch{}finally{checking=false;}
+      }
+      setInterval(refresh,data.demo?10000:4000);
+      document.addEventListener('visibilitychange',refresh);
+    }
     const cms=data.cms||fallback;renderShell(cms);
     for(const card of document.querySelectorAll('.object-card')) {
       const id=new URL(card.href).searchParams.get('id');
+      if(id==='parking' && cms.services?.some(s=>s.id==='underground' && s.enabled!==false) && !cms.services.some(s=>s.id==='parking' && s.enabled!==false)){
+        card.href='/razmetka/service.html?id=underground';continue;
+      }
       if (cms.services && !cms.services.some(item=>item.id===id && item.enabled!==false)) card.hidden=true;
     }
     const theme=cms.theme||{};const style=document.documentElement.style;

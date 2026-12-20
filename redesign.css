@@ -93,7 +93,7 @@ main[aria-busy=true] :is(#articles-grid,#custom-page,.detail-visual,.empty-state
 .home-services { margin-top: clamp(42px,4.6vw,78px); }
 .home-section-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: clamp(24px,2.5vw,36px); }
 .home-section-head .simple-link { flex-shrink: 0; }
-.object-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(12px,1.4vw,22px); }
+.object-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(12px,1.4vw,22px); }
 .object-card {
   position: relative; display: flex; flex-direction: column; align-items: start;
   background: white; padding: clamp(20px,2.1vw,34px); border-radius: var(--panel-radius);
@@ -154,7 +154,7 @@ main[aria-busy=true] :is(#articles-grid,#custom-page,.detail-visual,.empty-state
   .site-nav a { font-size: 14px; }
   .site-logo { width: 143px; height: 55px; }
   .site-footer-main nav { margin-left: 0; }
-  .object-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .object-grid { gap: 12px; }
   .home-hero { min-height: 520px; }
 }
 @media (max-width: 960px) {

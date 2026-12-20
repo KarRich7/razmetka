@@ -6,3 +6,8 @@
   color: #741f18;
   font: 500 13px/1.45 Onest, Arial, sans-serif;
 }
+
+.owner-help,.owner-mode{display:block;font-size:13px;font-weight:550;line-height:1.6}
+.owner-help{margin:0 0 16px;text-decoration:underline;text-underline-offset:3px}
+.owner-mode{padding:10px 12px;color:inherit}
+#try-editor{width:100%;margin-top:0;white-space:normal}

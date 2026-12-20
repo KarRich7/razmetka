@@ -100,6 +100,8 @@ export function validateCMS(input) {
       page.blocks.forEach((block,i)=>{if(!object(block)||!['text','image','cta'].includes(block.type))failure('Неизвестный тип блока');checkURL(block.image,`customPages.${index}.blocks.${i}.image`,true);checkURL(block.url,`customPages.${index}.blocks.${i}.url`);if(block.style!==undefined)validateStyle(block.style,`customPages.${index}.blocks.${i}.style`);});
     });
   }
+  const tariff=input.calculator.underground;
+  if(tariff!==undefined && (!object(tariff) || ['rate','minimum','departure','areaPerPlace'].some(k=>!Number.isFinite(tariff[k]) || tariff[k]<0 || (['rate','areaPerPlace'].includes(k) && !tariff[k]))))failure('Проверьте тариф подземного паркинга.');
   const forms=input.forms;
   if(forms.maxFiles!==undefined&&(!Number.isInteger(Number(forms.maxFiles))||Number(forms.maxFiles)<0||Number(forms.maxFiles)>10))failure('Количество файлов: от 0 до 10');
   if(forms.maxFileMB!==undefined&&(!Number.isFinite(Number(forms.maxFileMB))||Number(forms.maxFileMB)<0.1||Number(forms.maxFileMB)>10))failure('Размер файла: от 0,1 до 10 МБ');

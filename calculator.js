@@ -25,6 +25,7 @@
   function estimateRows(calculation) {
     const labels = data.cms?.labels || {};
     return [
+      ...(calculation.underground?[[calculation.object, money(calculation.variables.rate)+"/м²"]]:[]),
       [`${calculation.material} · ${areaText(calculation.area)} ${message('areaUnit','м²')}`, money(calculation.base)],
       ...calculation.extras.map(item => [item.name, item.mode === 'multiplier' ? `× ${1 + item.rate / 100}` : money(item.amount)]),
       [labels.departure || 'Выезд', money(calculation.departure)],
@@ -68,10 +69,21 @@
       else amount.removeAttribute('aria-invalid');
     }
   }
+  let firstLoad=true;
+  function setSurface(){
+    const concrete=config.surfaces.find(s=>s.enabled!==false && s.priceId==='concrete');
+    if(form.object.value==='Подземный паркинг' && concrete)form.surface.value=concrete.id;
+    else if(form.object.value==='Парковка')form.surface.selectedIndex=0;
+  }
+  form.object.addEventListener('input',()=>{if(config)setSurface();});
   function controls(){
     const previousExtras=new Set([...form.querySelectorAll('[name=extra]:checked')].map(input=>input.value));
     const objects=(config.objects || []).filter(item=>String(item?.label ?? item).trim().toLowerCase()!==otherObject.toLowerCase());
     options(form.object,[...objects,otherObject]);options(form.unit,(config.units || []).filter(item=>item.enabled!==false));options(form.surface,(config.surfaces || []).filter(item=>item.enabled!==false));options(form.region,(config.regions || []).filter(item=>item.enabled!==false));
+    if(firstLoad && new URLSearchParams(location.search).get('object')==='underground' && objects.includes('Подземный паркинг')){
+      form.object.value='Подземный паркинг';setSurface();
+    }
+    firstLoad=false;
     $('#extras').innerHTML=(config.extras || []).filter(item=>item.enabled!==false).map(item=>`<label><input type="checkbox" name="extra" value="${escapeHTML(item.id)}"${previousExtras.has(item.id)?' checked':''}>${escapeHTML(item.label || item.id)}</label>`).join('');
     const extraDetails=$('.calc-extras');if(extraDetails)extraDetails.hidden=!$('#extras').children.length;
     const enabled=config.enabled!==false;
@@ -83,7 +95,7 @@
   function calculate({ remember = true } = {}){
     if(!config)return null;
     try{
-      const calculation=window.CalculatorEngine.calculate({object:objectState(),amount:form.amount.value,width:form.width.value,unit:form.unit.value,surface:form.surface.value,region:form.region.value,extras:[...form.querySelectorAll('[name=extra]:checked')].map(input=>input.value)},data.prices,config);
+      const calculation=window.CalculatorEngine.calculate({object:objectState(),objectType:form.object.value,amount:form.amount.value,width:form.width.value,unit:form.unit.value,surface:form.surface.value,region:form.region.value,extras:[...form.querySelectorAll('[name=extra]:checked')].map(input=>input.value)},data.prices,config);
       if (remember) store(calculation);
       else {
         breakdown.hidden = false;
@@ -109,7 +121,7 @@
     try {
       const response = await fetch('/razmetka/api/public', { cache: 'no-store' });
       if (!response.ok) throw Error();
-      await prepare(await response.json());
+      await prepare(window.sitePreview ? await window.siteData : await response.json());
       if (config.enabled !== false && form.reportValidity() && calculate()) {
         result.querySelector('strong')?.classList.add('is-confirmed');
       }

@@ -15,20 +15,8 @@
   Object.assign(labels,{serviceMore:'Подробнее об услуге',serviceRate:'Подпись тарифа услуги',serviceRateNote:'Примечание к тарифу',serviceNotFound:'Заголовок, если услуга не найдена',serviceNotFoundText:'Текст, если услуга не найдена',readArticle:'Текст ссылки на статью',articlesEmpty:'Сообщение, если нет статей',projectsEmpty:'Заголовок, если нет проектов',projectsEmptyText:'Текст, если нет проектов',discussObject:'Кнопка обсуждения объекта',allProjects:'Все проекты — подпись',nameRequired:'Имя обязательно',phoneRequired:'Телефон обязателен',emailRequired:'Электронная почта обязательна',perUnit:'За единицу объёма',categories:'Названия категорий',filtersEnabled:'Показывать фильтры по категориям'});
   const pageNames = {home:'Главная',services:'Услуги',projects:'Наши работы',calculator:'Калькулятор',contacts:'Контакты',articles:'Статьи',service:'Страница услуги'};
   Object.assign(labels,{headerEnabled:'Показывать шапку',footerEnabled:'Показывать подвал',ctaEnabled:'Показывать главную кнопку',employeeLinkVisible:'Показывать вход для сотрудников',logoHeight:'Высота логотипа, px',logoFit:'Заполнение рамки логотипа: contain или cover',favicon:'Иконка вкладки — адрес изображения',mobileHeaderHeight:'Высота шапки на телефоне, px',tabletHeaderHeight:'Высота шапки на планшете, px',heroHeight:'Высота первого экрана, px',heroRadius:'Скругление первого экрана, px',heroOverlayOpacity:'Затемнение фотографии: от 0 до 1',nameEnabled:'Показывать имя',phoneEnabled:'Показывать телефон',emailEnabled:'Показывать email',consentEnabled:'Показывать согласие',messageEnabled:'Показывать описание задачи',serviceEnabled:'Показывать выбор услуги',disabledMessage:'Текст при отключении формы',filesHint:'Подсказка к вложениям ({maxFiles}, {maxFileMB})',filesError:'Ошибка вложений ({maxFiles}, {maxFileMB})',attachedLabel:'Подпись приложенного расчёта',removeEstimateLabel:'Кнопка удаления расчёта',removeFileLabel:'Кнопка удаления файла',readFileError:'Ошибка чтения файла',projectsTitle:'Заголовок галереи проектов',projectsNote:'Примечание к проектам',openLabel:'Подпись открытия фото',gridTemplateColumns:'Колонки сетки',navigation:'Название основного меню',footerNavigation:'Название меню в подвале',employees:'Подпись входа сотрудников',openMenu:'Открыть меню — подпись',closeMenu:'Закрыть меню — подпись',menu:'Текст кнопки меню',contactAside:'Заголовок рядом с формой',closeGallery:'Закрыть галерею — подпись',previousPhoto:'Предыдущее фото — подпись',nextPhoto:'Следующее фото — подпись'});
-  const tabs = [ ['pages','Страницы и меню'],['elements','Все тексты и блоки'],['services','Услуги'],['articles','Статьи'],['faq','Вопросы и ответы'],['gallery','Галерея'],['projects','Показ проектов'],['categories','Названия категорий'],['calculator','Правила калькулятора'],['brand','Компания и логотип'],['theme','Оформление'],['socials','Авито и ВКонтакте'],['forms','Форма заявки'],['labels','Подписи и сообщения'],['media','Изображения'],['history','История и резервная копия'],['advanced','Расширенный редактор'] ];
-  const help = {
-    pages:'Включайте и скрывайте страницы. Меняйте подписи, порядок и показ пунктов меню; каждую ссылку можно убрать только из меню или закрыть саму страницу.',
-    elements:'Здесь собраны тексты и отдельные элементы каждой страницы. Откройте нужный элемент: можно изменить текст, ссылку, подсказку поля, видимость, порядок или оформление. Поиск работает по исходному тексту и названию.',
-    services:'Содержание услуг, их порядок и видимость. Идентификатор используется в адресе страницы услуги.',
-    articles:'Создавайте, редактируйте и скрывайте статьи. Каждый абзац задаётся отдельно; кнопки ↑ и ↓ меняют их порядок.',
-    gallery:'Выберите источник снимков. В каждом поле изображения можно выбрать файл с компьютера или указать ссылку.',
-    calculator:'Эти параметры определяют работу калькулятора. Тарифы в рублях редактируются также в разделе «Цены и тарифы». Формула содержит только поддерживаемые арифметические операции и переменные; произвольный JavaScript не выполняется.',
-    socials:'Вставьте адреса своих страниц и нажмите «Сохранить сайт». Пока адрес пуст, на сайте видны значок и подпись.',
-    forms:'Настройте доступность формы, тексты, допустимые вложения и их размер. В сообщении об успехе можно использовать {id} для номера заявки.',
-    theme:'Цвета, размеры и шрифт применяются ко всему сайту. Для отдельного элемента используйте раздел «Все тексты и блоки».',
-    media:'Здесь хранятся загруженные изображения. Их также можно загружать прямо в полях логотипа, галереи и других изображений.',
-    advanced:'Полная конфигурация в формате JSON для точных изменений и переноса настроек. Изменения здесь сначала применяются к черновику; публикация — кнопкой «Сохранить сайт».'
-  };
+  const tabs = [ ['pages','Страницы и меню'],['elements','Тексты и кнопки'],['services','Услуги'],['articles','Статьи'],['faq','Вопросы и ответы'],['gallery','Галерея'],['projects','Показ проектов'],['categories','Названия категорий'],['calculator','Правила калькулятора'],['brand','Компания и логотип'],['theme','Оформление'],['socials','Авито и ВКонтакте'],['forms','Форма заявки'],['labels','Подписи и сообщения'],['media','Изображения'],['history','История и резервная копия'] ];
+  const help = {media:'Выберите фото для сайта.'};
   let cms = null, revision = null, currentTab = 'pages', page = 'home', search = '', dirty = false, busy = false, loaded = false;
   const opened = new Set();
   const socialLinkLabels = { avito: 'Ссылка на Авито', vk: 'Ссылка на ВКонтакте' };
@@ -36,29 +24,119 @@
   const pathAttr = path => esc(JSON.stringify(path));
   const tabNames = Object.fromEntries(tabs);
   const label = key => labels[key] || pageNames[key] || tabNames[key] || String(key).replace(/([a-zа-я])([A-ZА-Я])/g,'$1 $2').replace(/[_-]+/g,' ');
+  Object.assign(labels,{underground:'Подземный паркинг',areaPerPlace:'Площадь на место',rate:'Цена за м²',ratePriceId:'Тариф за м²',factorPriceId:'Тариф за единицу',minimumPriceId:'Тариф минимального заказа',departurePriceId:'Тариф выезда',vatPriceId:'Ставка НДС',priceId:'Тариф',logoFit:'Размещение логотипа',logo:'Логотип',image:'Фото',favicon:'Значок вкладки',href:'Куда ведёт',src:'Изображение',alt:'Описание фото',objects:'Объекты',visible:'Показывать',text:'Текст',label:'Подпись',messages:'Сообщения',loadingError:'Ошибка загрузки',disabled:'Отключено',invalid:'Неверные данные',popup:'Печать',printTitle:'Заголовок при печати',printDisclaimer:'Примечание при печати',result:'Результат',roads:'Проезды',other:'Другие объекты',warehouse:'Склады',parking:'Парковки',service:'Услуга'});
+  const addNames={services:'услугу',articles:'статью',faq:'вопрос',navigation:'пункт меню',socials:'ссылку',items:'фото',blocks:'блок',paragraphs:'абзац',customPages:'страницу',objects:'объект',regions:'регион',surfaces:'покрытие',extras:'работу',units:'единицу',allowedTypes:'формат'};
+  const pageLinks={home:'/razmetka/',services:'/razmetka/services.html',projects:'/razmetka/projects.html',calculator:'/razmetka/calculator.html',contacts:'/razmetka/contacts.html',articles:'/razmetka/articles.html',service:'/razmetka/service.html?id=parking'};
+  function linkTargets(){
+    return {...Object.fromEntries(Object.entries(pageLinks).map(([id,path])=>[path,pageNames[id] || label(id)])),
+      ...Object.fromEntries((cms.services||[]).map(s=>['/razmetka/service.html?id='+s.id,s.title])),
+      ...Object.fromEntries((cms.customPages||[]).map(s=>['/razmetka/page.html?slug='+s.slug,s.title])),
+      '/razmetka/calculator.html?example=parking#calc-result':'Пример расчёта','/razmetka/calculator.html?object=underground':'Подземный паркинг'};
+  }
+  const hiddenCopy=new Set(['home-e3','home-e8','home-e37','home-e47','home-e69','home-e134','home-e82','home-e95']);
+  function pageEditor(elements){
+    const groups=new Map();
+    let heading=pageNames[page]||'Страница';
+    const q=search.trim().toLowerCase();
+    elements.forEach((item,index)=>{
+      const parent=elements[index-1], text=item.text?.trim();
+      if(hiddenCopy.has(item.id)||item.tag==='option'||item.attrs?.href==='#main'||text==='К содержимому'||text==='Перейти к содержимому')return;
+      if(text && ['h1','h2'].includes(parent?.tag))heading=text;
+      const attrs=item.attrs || {};
+      const kind=attrs.src?'Фото':attrs.href?'Ссылка':attrs.placeholder?'Поле':({h1:'Заголовок',h2:'Заголовок',h3:'Подзаголовок',a:'Кнопка',button:'Кнопка',label:'Поле'})[parent?.tag]||'Текст';
+      if(!text && !item.original && !attrs.src && !attrs.href && !attrs.placeholder)return;
+      const name=text || attrs.alt || attrs.placeholder || linkTargets()[attrs.href] || (item.label||'').replace(/^[\w-]+:\s*/,'').slice(0,55) || 'Без названия';
+      if(q && ![name,kind,heading,attrs.href].join(' ').toLowerCase().includes(q))return;
+      if(!groups.has(heading))groups.set(heading,[]);
+      const path=['pages',page,'elements',index];
+      groups.get(heading).push(detailsHTML(item,path,kind+' · '+name,true,index));
+    });
+    return [...groups].map(([title,rows])=>'<section class="cms-group"><h2>'+esc(title)+'</h2>'+rows.join('')+'</section>').join('') || '<p class="cms-empty">Ничего не найдено</p>';
+  }
+  let saved=null;
+  function checkpoint(){
+    saved=structuredClone(cms);
+    dirty=false;
+    $('#cms-review').hidden=true;
+  }
+  function review(){
+    const box=$('#cms-review'),rows=[];
+    const links=linkTargets();
+    const display=(v,key)=>{
+      if(v==null || v==='')return '—';
+      if(typeof v==='boolean')return v?'Да':'Нет';
+      if(typeof v==='object')return esc(v.label || v.title || v.name || v.question || v.text || 'Элемент');
+      if(['src','image','logo','icon','favicon'].includes(key) && previewURL(v))return '<img class="cms-thumb" alt="Фото" src="'+esc(previewURL(v))+'">';
+      if(/priceId$/i.test(key))return esc((typeof state!=='undefined' && state.prices.find(p=>p.id===v)?.name)||'Свой тариф');
+      return esc(links[v] || (typeof v==='string' && /^[a-zA-Z]+$/.test(v) && labels[v]) || v);
+    };
+    function compare(a,b,path,where){
+      if(a===b)return;
+      if(a && b && typeof a==='object' && typeof b==='object'){
+        if(Array.isArray(a) && Array.isArray(b) && a.concat(b).every(x=>x?.id)){
+          const previous=new Map(a.map(x=>[x.id,x]));
+          const ids=new Set(b.map(x=>x.id));
+          for(const row of a)if(!ids.has(row.id))compare(row,undefined,path,where);
+          if(a.length===b.length && b.every(x=>previous.has(x.id)) && a.some((x,i)=>x.id!==b[i].id))
+            rows.push('<li><b>'+esc(where)+'</b>Изменён порядок</li>');
+          for(const row of b)compare(previous.get(row.id),row,path,row.tag?where:where+' · '+(row.title||row.label||row.question||''));
+          return;
+        }
+        for(const key of new Set([...Object.keys(a),...Object.keys(b)])){
+          if(['order','original','originalAttrs','style','id'].includes(key))continue;
+          const name=['attrs','elements'].includes(key)?where:[where,pageNames[key]||label(key)].filter(Boolean).join(' · ');
+          compare(a[key],b[key],[...path,key],name);
+        }
+        return;
+      }
+      const key=path.at(-1),action=a===undefined?'Добавлено · '+where:b===undefined?'Удалено · '+where:where;
+      rows.push('<li><b>'+esc(action)+'</b><del>'+display(a,key)+'</del> → <strong>'+display(b,key)+'</strong></li>');
+    }
+    compare(saved,cms,[],'');
+    box.hidden=!rows.length;
+    if(box.querySelector('summary')){
+      box.querySelector('summary').textContent='Изменения · '+rows.length;
+      box.querySelector('div').innerHTML='<ul>'+rows.join('')+'</ul>';
+    }
+    return !!rows.length;
+  }
+  $('#cms-preview').addEventListener('click',()=>{
+    if(!cms)return;
+    const target=currentTab==='elements'?page:({services:'services',calculator:'calculator',gallery:'projects',articles:'articles',forms:'contacts',projects:'projects'})[currentTab] || 'home';
+    const key='preview-'+crypto.randomUUID();
+    try{
+      sessionStorage.setItem(key,JSON.stringify(cms));
+      const url=new URL(pageLinks[target],location.origin);
+      url.searchParams.set('preview',key);
+      const child=window.open(url.href,'_blank');
+      if(child)child.opener=null;
+      else setStatus('Разрешите открытие новой вкладки.','error');
+    }catch{setStatus('Не удалось открыть предпросмотр.','error');}
+    finally{sessionStorage.removeItem(key);}
+  });
   function valueAt(path) { return path.reduce((object,key) => object?.[key], cms); }
   function assign(path, value) { if(path.some(k=>['__proto__','constructor','prototype'].includes(String(k))))throw Error('Недопустимое имя поля');const parent=valueAt(path.slice(0,-1));parent[path.at(-1)]=value; }
   function setStatus(message, kind='') { const node=$('#cms-status');node.textContent=message;node.className='cms-status'+(kind?' is-'+kind:''); }
-  function setDirty() { dirty=true;$('#cms-save').disabled=busy;setStatus('Есть несохранённые изменения','dirty'); }
+  function setDirty() { dirty=review();$('#cms-save').disabled=busy || !dirty;setStatus(dirty?'Черновик':'Изменений нет',dirty?'dirty':''); }
   async function request(url, options={}) {
-    const response=await fetch(url,{credentials:'same-origin',...options,headers:{...(options.body?{'Content-Type':'application/json'}:{}),...options.headers}});
+    const response=await (window.adminFetch || fetch)(url,{credentials:'same-origin',...options,headers:{...(options.body?{'Content-Type':'application/json'}:{}),...options.headers}});
     let result={};try{result=await response.json();}catch{}
     if(!response.ok){const error=Error(result.error || `Ошибка сервера (${response.status})`);error.status=response.status;if(response.status===401){if(typeof showLogin==='function')showLogin();loaded=false;}throw error;}return result;
   }
   async function load(force=false) {
     if(busy || (!force && dirty))return;
     busy=true;$('#cms-save').disabled=true;
-    try{const result=await request('/razmetka/api/admin/cms');cms=result.cms;revision=result.revision;loaded=true;dirty=false;setStatus('Все изменения сохранены');renderTabs();render();}
+    try{const result=await request('/razmetka/api/admin/cms');cms=result.cms;revision=result.revision;loaded=true;checkpoint();setStatus('Все изменения сохранены');renderTabs();render();}
     catch(error){setStatus(error.message,'error');}
     finally{busy=false;$('#cms-save').disabled=!loaded || !dirty;}
   }
   async function save() {
     if(!cms || busy)return;
     if(!editor.reportValidity?.() && editor.querySelector(':invalid')){editor.querySelector(':invalid').reportValidity();return;}
-    busy=true;$('#cms-save').disabled=true;setStatus('Сохраняем сайт…');
-    try{const result=await request('/razmetka/api/admin/cms',{method:'PUT',body:JSON.stringify({cms,revision})});cms=result.cms || cms;revision=result.revision;dirty=false;setStatus('Изменения опубликованы');render();}
-    catch(error){setStatus(error.status===409?'Сайт уже изменён в другой вкладке. Ваш черновик сохранён здесь. Экспортируйте его или загрузите свежую версию кнопкой «Перезагрузить».':error.message,'error');}
-    finally{busy=false;$('#cms-save').disabled=!dirty;}
+    busy=true;editor.inert=true;$('#cms-save').disabled=true;setStatus('Сохраняем сайт…');
+    try{const result=await request('/razmetka/api/admin/cms',{method:'PUT',body:JSON.stringify({cms,revision})});cms=result.cms || cms;revision=result.revision;checkpoint();setStatus(window.localOnly?'Сохранено в этом браузере':'Изменения опубликованы');render();}
+    catch(error){setStatus(error.status===409?'Сайт обновлён в другой вкладке или на другом устройстве. Черновик сохранён здесь.':error.message,'error');}
+    finally{busy=false;editor.inert=false;$('#cms-save').disabled=!dirty;}
   }
   function renderTabs() {
     $('#cms-tabs').innerHTML=tabs.map(([id,name])=>`<button type="button" data-cms-tab="${id}" role="tab" aria-selected="${id===currentTab}" tabindex="${id===currentTab ? 0 : -1}">${name}</button>`).join('');
@@ -80,9 +158,9 @@
   function fieldHTML(value,path,key) {
     const scalar = value === null || typeof value !== 'object';
     if(!scalar)return branchHTML(value,path,key);
-    const immutable=path[0]==='pages' && path.includes('elements') && ['id','tag'].includes(key);
-    const title=label(key), boolean=typeof value==='boolean', number=typeof value==='number', nullable=value===null;
-    const common=`data-cms-path="${pathAttr(path)}" data-kind="${boolean?'boolean':number?'number':nullable?'nullable':'string'}"${immutable?' readonly':''}`;
+    const title=path[1]==='objects'?'Объект':path[1]==='underground'?({rate:'Цена за м², ₽',minimum:'Минимальный заказ, ₽',departure:'Выезд, ₽',areaPerPlace:'Линии на одно место, м²'}[key] || label(key)):label(key), boolean=typeof value==='boolean', number=typeof value==='number', nullable=value===null;
+    const common=`data-cms-path="${pathAttr(path)}" data-kind="${boolean?'boolean':number?'number':nullable?'nullable':'string'}"`;
+    if(path[1]==='objects' && ['Парковка','Подземный паркинг'].includes(value))return '<strong>'+esc(value)+'</strong>';
     if(boolean)return `<label class="cms-field is-checkbox"><input type="checkbox" ${common}${value?' checked':''}><span>${esc(title)}</span></label>`;
     if(typeof value==='string' && ['logo','favicon','image','src','icon'].includes(key)){
       const imageUrl=previewURL(value);
@@ -94,6 +172,17 @@
     if(isLong)control=`<textarea ${common} rows="${key==='formula'?3:Math.min(8,Math.max(3,String(value).split('\n').length))}">${esc(value)}</textarea>`;
     else {
       let choices=null;
+      if(/priceId$/i.test(key)){
+        choices={'':'Своё значение',...Object.fromEntries((typeof state!=='undefined'?state.prices:[]).map(p=>[p.id,p.name+' · '+p.price+' '+p.unit]))};
+        if(!Object.hasOwn(choices,value))choices[value]='Тариф недоступен';
+      }
+      if(key==='fontFamily')choices={'Onest, Arial, sans-serif':'Onest','Arial, sans-serif':'Arial','Georgia, serif':'Georgia',[value]:value.split(',')[0]};
+      if(key==='logoFit')choices={contain:'Целиком',cover:'Заполнить'};
+      if(path.includes('allowedTypes'))choices={'image/jpeg':'JPG','image/png':'PNG','image/webp':'WebP','application/pdf':'PDF'};
+      if(['href','ctaUrl','url'].includes(key) && path[0]!=='socials'){
+        const targets=linkTargets();
+        if(Object.hasOwn(targets,value))choices={...targets,'__other':'Другая ссылка…'};
+      }
       if(key==='mode' && path[0]==='gallery')choices={auto:'Автоматически',projects:'Реальные проекты',custom:'Своя галерея',examples:'Иллюстративные примеры'};
       if(key==='category' && path[0]==='gallery'){
         choices={...cms.categories,sport:'Спортплощадки',other:cms.categories?.other || 'Другие объекты'};
@@ -104,38 +193,47 @@
       if(key==='type' && path[0]==='customPages')choices={text:'Текст',image:'Изображение',cta:'Кнопка действия'};
       control=choices?`<select ${common}>${Object.entries(choices).map(([v,l])=>`<option value="${esc(v)}"${v===value?' selected':''}>${esc(l)}</option>`).join('')}</select>`:`<input ${common} type="${number || nullable?'number':color?'color':'text'}"${number || nullable?' step="any"':''} value="${esc(value ?? '')}"${nullable?' placeholder="Не задано"':''}>`;
     }
-    return `<label class="cms-field${color?' is-color':''}${nullable?' is-null':''}"><span>${esc(title)}${immutable?' <small>(служебное поле)</small>':''}</span>${control}${key==='formula'?'<small>Переменные: amount, width, factor, area, rate, base, extras, surface, region, night, departure, minimum, vat. Функции: min, max, round, ceil, floor, abs. Операции: + − * / и скобки. Проверяйте результат перед публикацией.</small>':''}${/PriceId$|^priceId$/.test(key)?'<small>Если указан идентификатор, значение берётся из раздела «Цены и тарифы». Пустое поле использует число, заданное здесь.</small>':''}</label>`;
+    return `<label class="cms-field${color?' is-color':''}"><span>${esc(title)}</span>${control}</label>`;
   }
   function itemTitle(item,index,key) { if(item && typeof item==='object')return item.label || item.title || item.question || item.name || (item.id?label(item.id):'') || `${label(key)} ${index+1}`;return String(item || `${label(key)} ${index+1}`).slice(0,100); }
   function detailsHTML(value,path,title,item=false,index=0) {
     const pathString=JSON.stringify(path), isOpen=opened.has(pathString);
     const muted = value && typeof value==='object' && (value.enabled===false || value.visible===false);
-    return `<details class="${item?'cms-item':'cms-object'}" data-cms-details="${esc(pathString)}"${isOpen?' open':''}><summary>${esc(title)}${muted?'<small>скрыто</small>':''}</summary><div class="${item?'cms-item-body':'cms-object-body'}" data-cms-lazy="${esc(pathString)}">${isOpen?contentsHTML(value,path,item,index):''}</div></details>`;
+    return `<details class="${item?'cms-item':'cms-object'}" data-cms-details="${esc(pathString)}"${isOpen?' open':''}><summary>${value?.image && previewURL(value.image)?'<img class="cms-thumb" loading="lazy" alt="" src="'+esc(previewURL(value.image))+'">':''}<span data-cms-heading>${esc(title)}</span>${muted?'<small>скрыто</small>':''}</summary><div class="${item?'cms-item-body':'cms-object-body'}" data-cms-lazy="${esc(pathString)}">${isOpen?contentsHTML(value,path,item,index):''}</div></details>`;
   }
   function branchHTML(value,path,key,heading=true) {
     if(Array.isArray(value)){
       const staticElements=path.at(-1)==='elements';
-      return `<div class="cms-tree">${heading?`<h3>${esc(label(key))} <small class="cms-key-hint">${value.length}</small></h3>`:''}${value.length?value.map((item,i)=> typeof item==='object' && item!==null ? detailsHTML(item,[...path,i],itemTitle(item,i,key),true,i) : `<div class="cms-item"><div class="cms-item-body">${fieldHTML(item,[...path,i],String(i+1))}${actionsHTML(path,i,value.length)}</div></div>`).join(''):'<div class="cms-empty">Пока нет элементов</div>'}${staticElements?'':`<button type="button" class="cms-add" data-cms-add="${pathAttr(path)}">＋ Добавить ${esc(key==='paragraphs'?'абзац':'элемент')}</button>`}</div>`;
+      return `<div class="cms-tree">${heading?`<h3>${esc(label(key))} <small class="cms-key-hint">${value.length}</small></h3>`:''}${value.length?value.map((item,i)=> typeof item==='object' && item!==null ? detailsHTML(item,[...path,i],itemTitle(item,i,key),true,i) : `<div class="cms-item"><div class="cms-item-body">${fieldHTML(item,[...path,i],String(i+1))}${actionsHTML(path,i,value.length)}</div></div>`).join(''):'<div class="cms-empty">Пока нет элементов</div>'}${staticElements?'':`<button type="button" class="cms-add" data-cms-add="${pathAttr(path)}">＋ Добавить ${esc(addNames[key] || "пункт")}</button>`}</div>`;
     }
     return detailsHTML(value,path,label(key));
   }
-  function actionsHTML(parentPath,index,length) { return `<div class="cms-row-actions"><button type="button" class="cms-small-button" data-cms-move="${pathAttr([...parentPath,index])}" data-direction="-1"${index===0?' disabled':''} aria-label="Переместить выше">↑ Выше</button><button type="button" class="cms-small-button" data-cms-move="${pathAttr([...parentPath,index])}" data-direction="1"${index===length-1?' disabled':''} aria-label="Переместить ниже">↓ Ниже</button>${parentPath.at(-1)==='elements'?'':`<button type="button" class="cms-small-button is-danger" data-cms-delete="${pathAttr([...parentPath,index])}">Удалить</button>`}</div>`; }
+  function actionsHTML(parentPath,index,length) {
+    if(parentPath[1]==='objects' && ['Парковка','Подземный паркинг'].includes(valueAt(parentPath)[index]))return '';
+    return `<div class="cms-row-actions"><button type="button" class="cms-small-button" data-cms-move="${pathAttr([...parentPath,index])}" data-direction="-1"${index===0?' disabled':''} aria-label="Переместить выше">↑ Выше</button><button type="button" class="cms-small-button" data-cms-move="${pathAttr([...parentPath,index])}" data-direction="1"${index===length-1?' disabled':''} aria-label="Переместить ниже">↓ Ниже</button>${parentPath.at(-1)==='elements'?'':`<button type="button" class="cms-small-button is-danger" data-cms-delete="${pathAttr([...parentPath,index])}">Удалить</button>`}</div>`; }
   function contentsHTML(value,path,isItem=false,index=0) {
     let html='';
     if(Array.isArray(value))return branchHTML(value,path,path.at(-1));
+    if(path.includes('elements')){
+      const attrs=value.attrs || {};
+      return (typeof value.text==='string'?fieldHTML(value.text,[...path,'text'],'text'):'')+
+        ['src','alt','href','placeholder'].filter(k=>k in attrs).map(k=>fieldHTML(attrs[k],[...path,'attrs',k],k)).join('')+
+        fieldHTML(value.visible!==false,[...path,'visible'],'visible');
+    }
+    if(path[0]==='services' && path.length===2 && !('image' in value))html+=fieldHTML('',[...path,'image'],'image');
+    if(path[0]==='calculator' && path.length===1 && value.underground)
+      html+='<fieldset class="cms-tariff"><legend>Подземный паркинг</legend>'+contentsHTML(value.underground,['calculator','underground'])+'</fieldset>';
     for (const [key, item] of Object.entries(value || {})) {
-      if (['original','originalAttrs'].includes(key)) continue;
+      if (['original','originalAttrs','id','tag','style','order','slug','formula','step','currency','locale','schemaVersion','pattern'].includes(key)) continue;
+      if (key==='icon' && path[0]==='services')continue;
+      if (path[0]==='calculator' && path.length===1 && key==='underground')continue;
+      if (path.includes('blocks') && ((key==='image' && value.type!=='image') || (['url','label'].includes(key) && value.type!=='cta')))continue;
+      if (typeof item==='string' && /\{\w+\}/.test(item))continue;
       if (path[0] === 'socials' && key === 'url' && Object.hasOwn(socialLinkLabels, value?.id)) continue;
       html += fieldHTML(item, [...path, key], key);
     }
-    if(path.at(-1)==='style' || path.at(-1)==='attrs')html+=addPropertyHTML(path);
     if(isItem){const parent=path.slice(0,-1);html+=actionsHTML(parent,index,valueAt(parent)?.length || 0);}
     return html;
-  }
-  function addPropertyHTML(path) {
-    const props=path.at(-1)==='style'?['color','backgroundColor','borderColor','fontSize','fontWeight','lineHeight','letterSpacing','textAlign','padding','margin','borderRadius','maxWidth','minHeight','height','gap','opacity','objectPosition','objectFit','aspectRatio']:['href','src','alt','placeholder','aria-label','min','max','step','required','type','value','target','accept','rows','maxlength','multiple','autocomplete','download'];
-    const available=props.filter(key=>!(key in (valueAt(path)||{})));
-    return available.length?`<div class="cms-inline-add"><select data-cms-property-for="${pathAttr(path)}" aria-label="Добавляемое свойство">${available.map(key=>`<option value="${esc(key)}">${esc(label(key))}</option>`).join('')}</select><button type="button" class="cms-small-button" data-cms-add-property="${pathAttr(path)}">Добавить свойство</button></div>`:'';
   }
   function group(key,title=label(key)) { if(!(key in cms))return `<div class="cms-empty">Настройки этого раздела пока не заданы.</div>`;const value=cms[key];return `<section class="cms-group"><h2>${esc(title)}</h2>${Array.isArray(value)?branchHTML(value,[key],key,false):contentsHTML(value,[key])}</section>`; }
   function renderSocials() {
@@ -153,25 +251,22 @@
   function render() {
     if(!cms)return;
     renderTabs();toolbar.innerHTML='';editor.innerHTML='';
-    if(help[currentTab])editor.innerHTML=`<p class="cms-editor-heading">${esc(help[currentTab])}</p>`;
     if(currentTab==='pages'){
       editor.innerHTML+=group('navigation','Меню и ссылки');
-      editor.innerHTML+=`<section class="cms-group"><h2>Доступность и SEO страниц</h2>${Object.entries(cms.pages || {}).map(([id,value])=>`<details class="cms-object"${opened.has('page:'+id)?' open':''}><summary>${esc(pageNames[id] || id)}</summary><div class="cms-object-body">${Object.entries(value).filter(([key])=>key!=='elements').map(([key,item])=>fieldHTML(item,['pages',id,key],key)).join('')}</div></details>`).join('')}</section>`;
+      editor.innerHTML+=`<section class="cms-group"><h2>Страницы в поиске</h2>${Object.entries(cms.pages || {}).map(([id,value])=>`<details class="cms-object"${opened.has('page:'+id)?' open':''}><summary>${esc(pageNames[id] || id)}</summary><div class="cms-object-body">${Object.entries(value).filter(([key])=>['enabled','title','description'].includes(key)).map(([key,item])=>fieldHTML(item,['pages',id,key],key)).join('')}</div></details>`).join('')}</section>`;
       if(cms.customPages)editor.innerHTML+=group('customPages','Дополнительные страницы');
     }else if(currentTab==='elements'){
       if(!(page in (cms.pages||{})))page=Object.keys(cms.pages||{})[0];
       toolbar.innerHTML=`<select id="cms-page" aria-label="Страница">${Object.keys(cms.pages||{}).map(id=>`<option value="${esc(id)}"${id===page?' selected':''}>${esc(pageNames[id]||id)}</option>`).join('')}</select><input id="cms-search" type="search" placeholder="Найти текст, ссылку или блок…" value="${esc(search)}" aria-label="Поиск элементов">`;
-      const elements=cms.pages?.[page]?.elements || [], q=search.trim().toLowerCase();
-      editor.innerHTML+=`<section class="cms-group"><h2>${esc(pageNames[page]||page)}</h2>${elements.map((item,index)=>({item,index})).filter(({item})=>!q || JSON.stringify(item).toLowerCase().includes(q)).map(({item,index})=>detailsHTML(item,['pages',page,'elements',index],itemTitle(item,index,'elements'),true,index)).join('') || '<div class="cms-empty">Элементы не найдены</div>'}</section>`;
+      const elements=cms.pages?.[page]?.elements || [];
+      editor.innerHTML=pageEditor(elements);
     }else if(currentTab==='media')renderMedia();
     else if(currentTab==='history')renderHistory();
     else if(currentTab==='socials')renderSocials();
-    else if(currentTab==='advanced'){
-      editor.innerHTML+=`<section class="cms-group"><label class="cms-field"><span>Конфигурация сайта</span><textarea id="cms-json" class="cms-json" spellcheck="false">${esc(JSON.stringify(cms,null,2))}</textarea></label><button type="button" class="button secondary" id="cms-apply-json">Применить к черновику</button></section>`;
-    }else {editor.innerHTML+=group(currentTab,currentTab==='projects'?'Показ проектов':label(currentTab));if(currentTab==='calculator')editor.innerHTML+=calculatorTestHTML();}
+    else {editor.innerHTML+=group(currentTab,currentTab==='projects'?'Показ проектов':label(currentTab));if(currentTab==='calculator')editor.innerHTML+=calculatorTestHTML();}
   }
   const templates = {
-    navigation:()=>({id:'page-'+Date.now(),label:'Новый пункт',url:'/',visible:true,footer:false}),
+    navigation:()=>({id:'page-'+Date.now(),label:'Новый пункт',url:'/razmetka/',visible:true,footer:false}),
     services:()=>({id:'service-'+Date.now(),title:'Новая услуга',description:'',intro:'',uses:'',materials:'',priceId:'paint',enabled:true,order:0}),
     articles:()=>({id:'article-'+Date.now(),title:'Новая статья',kicker:'',summary:'',paragraphs:[''],enabled:true,order:0}),
     faq:()=>({question:'Новый вопрос',answer:'',enabled:true,order:0}),
@@ -195,7 +290,7 @@
   }
   async function renderMedia(){
     editor.innerHTML=`<p class="cms-editor-heading">${esc(help.media)}</p><section class="cms-group"><h2>Загрузить изображение</h2><form id="cms-media-form" class="cms-media-form"><input type="file" id="cms-media-file" accept="image/jpeg,image/png,image/webp" required aria-label="Изображение"><button class="button primary" type="submit">Загрузить</button></form><div id="cms-media-list"></div></section>`;
-    try{const result=await request('/razmetka/api/admin/media');if(currentTab!=='media')return;const media=result.media || [];$('#cms-media-list').innerHTML=media.length?`<div class="cms-media-grid">${media.map(file=>`<article class="cms-media-card"><img src="${esc(file.url)}" alt="${esc(file.name||'Изображение')}" loading="lazy"><div><p>${esc(file.name||file.url)}</p><input readonly value="${esc(file.url)}" aria-label="Адрес изображения"><button type="button" class="cms-small-button" data-cms-copy="${esc(file.url)}">Скопировать адрес</button></div></article>`).join('')}</div>`:'<p class="cms-editor-heading">Загруженные изображения появятся здесь.</p>';}
+    try{const result=await request('/razmetka/api/admin/media');if(currentTab!=='media')return;const media=result.media || [];$('#cms-media-list').innerHTML=media.length?`<div class="cms-media-grid">${media.map(file=>`<article class="cms-media-card"><img src="${esc(file.url)}" alt="${esc(file.name||'Изображение')}" loading="lazy"><div><p>${esc(file.name||file.url)}</p><input readonly value="${esc(file.url)}" aria-label="Адрес изображения"><button type="button" class="cms-small-button" data-cms-copy="${esc(file.url)}">Скопировать адрес</button></div></article>`).join('')}</div>`:'<p class="cms-editor-heading">Пока нет фото.</p>';}
     catch(error){if(currentTab==='media')$('#cms-media-list').textContent=error.message;}
   }
   async function renderHistory(){
@@ -204,7 +299,7 @@
     catch(error){if(currentTab==='history')$('#cms-history-list').textContent=error.message;}
   }
   function downloadConfig(){const blob=new Blob([JSON.stringify({cms},null,2)],{type:'application/json'});const link=document.createElement('a'),url=URL.createObjectURL(blob);link.href=url;link.download='razmetka59-site-'+new Date().toISOString().slice(0,10)+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-  function calculatorTestHTML(){const c=cms.calculator || {},options=list=>(list || []).filter(item=>item.enabled!==false).map(item=>`<option value="${esc(item.id)}">${esc(item.label || item.id)}</option>`).join('');return `<section class="cms-group"><h2>Проверить расчёт до публикации</h2><p class="cms-editor-heading">Используются текущий черновик правил и сохранённые тарифы. Проверка не создаёт заявку.</p><form id="cms-calc-test" class="form-grid"><label class="cms-field">Объём<input type="number" name="amount" min="0.01" step="any" value="50" required></label><label class="cms-field">Ширина линии, см<input type="number" name="width" min="0.01" step="any" value="${esc(c.widthDefault ?? 10)}"></label><label class="cms-field">Способ указания объёма<select name="unit">${options(c.units)}</select></label><label class="cms-field">Поверхность<select name="surface">${options(c.surfaces)}</select></label><label class="cms-field">Регион<select name="region">${options(c.regions)}</select></label><fieldset class="cms-field"><legend>Дополнительные работы</legend>${(c.extras || []).filter(item=>item.enabled!==false).map(item=>`<label class="cms-field is-checkbox"><input type="checkbox" name="extra" value="${esc(item.id)}"><span>${esc(item.label || item.id)}</span></label>`).join('')}</fieldset><button class="button secondary" type="submit">Проверить расчёт</button><div id="cms-calc-result" class="cms-help wide" role="status">Укажите параметры и нажмите «Проверить расчёт».</div></form></section>`;}
+  function calculatorTestHTML(){const c=cms.calculator || {},options=list=>(list || []).filter(item=>item.enabled!==false).map(item=>`<option value="${esc(item.id)}">${esc(item.label || item.id)}</option>`).join('');return `<section class="cms-group"><h2>Проверить расчёт до публикации</h2><form id="cms-calc-test" class="form-grid"><label class="cms-field">Объект<select name="object">${(c.objects||[]).map(name=>`<option>${esc(name)}</option>`).join("")}</select></label><label class="cms-field">Объём<input type="number" name="amount" min="0.01" step="any" value="50" required></label><label class="cms-field">Ширина линии, см<input type="number" name="width" min="0.01" step="any" value="${esc(c.widthDefault ?? 10)}"></label><label class="cms-field">Способ указания объёма<select name="unit">${options(c.units)}</select></label><label class="cms-field">Поверхность<select name="surface">${options(c.surfaces)}</select></label><label class="cms-field">Регион<select name="region">${options(c.regions)}</select></label><fieldset class="cms-field"><legend>Дополнительные работы</legend>${(c.extras || []).filter(item=>item.enabled!==false).map(item=>`<label class="cms-field is-checkbox"><input type="checkbox" name="extra" value="${esc(item.id)}"><span>${esc(item.label || item.id)}</span></label>`).join('')}</fieldset><button class="button secondary" type="submit">Проверить расчёт</button><div id="cms-calc-result" class="cms-help wide" role="status">Укажите параметры и нажмите «Проверить расчёт».</div></form></section>`;}
   function updateImagePreview(container,value){
     const img=container?.querySelector('.cms-image-preview');if(!img)return;const url=previewURL(value);
     if(url){img.src=url;img.hidden=false;}else{img.removeAttribute('src');img.hidden=true;}
@@ -223,16 +318,32 @@
       const url=result.media?.url || result.url;if(!url)throw Error('Сервер не вернул адрес изображения.');
       if(cms!==draft || valueAt(path.slice(0,-1))!==parent || valueAt(path)!==previous)throw Error('Поле изменилось во время загрузки. Выберите файл ещё раз.');
       assign(path,url);const field=container.querySelector('[data-cms-path]');if(field)field.value=url;updateImagePreview(container,url);
-      message.textContent='Изображение загружено. Нажмите «Сохранить сайт», чтобы опубликовать изменение.';setDirty();
+      message.textContent='Фото добавлено в черновик.';setDirty();
     }catch(error){message.textContent=error.message || 'Не удалось загрузить изображение.';setStatus(message.textContent,'error');}
     finally{input.value='';input.disabled=false;busy=false;$('#cms-save').disabled=!loaded || !dirty;}
   }
   document.addEventListener('input', event=>{
     const field=event.target.closest('[data-cms-path]');if(!field)return;
-    try{const path=JSON.parse(field.dataset.cmsPath);let value=field.type==='checkbox'?field.checked:field.dataset.kind==='number'?Number(field.value):field.dataset.kind==='nullable'?(field.value===''?null:Number(field.value)):field.value;if(typeof value==='number' && !Number.isFinite(value))return;assign(path,value);setDirty();updateImagePreview(field.closest('.cms-image-field'),value);}catch(error){setStatus(error.message,'error');}
+    try{const path=JSON.parse(field.dataset.cmsPath);let value=field.type==='checkbox'?field.checked:field.dataset.kind==='number'?Number(field.value):field.dataset.kind==='nullable'?(field.value===''?null:Number(field.value)):field.value;if(typeof value==='number' && !Number.isFinite(value))return;
+      if(value==='__other'){
+        const url=prompt('Адрес ссылки',valueAt(path));
+        if(!url){field.value=valueAt(path);return;}
+        value=url.trim();
+      }
+      assign(path,value);setDirty();
+      const heading=field.closest?.('details')?.querySelector('[data-cms-heading]');
+      if(heading && ['text','label','title','question'].includes(path.at(-1)))heading.textContent=value || 'Без названия';
+      field.closest?.('.cms-field')?.classList.toggle('is-changed',path.reduce((v,k)=>v?.[k],saved)!==value);
+      updateImagePreview(field.closest?.('.cms-image-field'),value);
+      if(path.at(-1)==='type'||field.value==='__other')render();}catch(error){setStatus(error.message,'error');}
   });
   document.addEventListener('change', event=>{
     if(event.target.matches('[data-cms-image-path]'))uploadForField(event.target);
+    if(event.target.form?.id==='cms-calc-test' && event.target.name==='object'){
+      const form=event.target.form,concrete=cms.calculator.surfaces.find(s=>s.enabled!==false && s.priceId==='concrete');
+      if(concrete && event.target.value==='Подземный паркинг')form.surface.value=concrete.id;
+      else form.surface.selectedIndex=0;
+    }
     if(event.target.id==='cms-page'){page=event.target.value;search='';render();}
     if(event.target.id==='cms-import'){
       const file=event.target.files[0];if(!file)return;if(file.size>4*1024*1024){setStatus('Файл настроек слишком большой.','error');return;}
@@ -251,15 +362,20 @@
       return;
     }
     if(event.target.closest('[data-view="cms"]') && !loaded){load();return;}
-    const add=event.target.closest('[data-cms-add]');if(add){const path=JSON.parse(add.dataset.cmsAdd);valueAt(path).push(newItem(path));opened.add(JSON.stringify([...path,valueAt(path).length-1]));setDirty();render();return;}
+    const add=event.target.closest('[data-cms-add]');if(add){const path=JSON.parse(add.dataset.cmsAdd);const list=valueAt(path),item=newItem(path);
+      if(item && typeof item==='object' && 'order' in item)item.order=list.length;
+      list.push(item);
+      const key=JSON.stringify([...path,list.length-1]);
+      opened.add(key);setDirty();render();
+      const row=[...(editor.querySelectorAll?.('[data-cms-details],[data-cms-path]')||[])].find(el=>(el.dataset.cmsDetails||el.dataset.cmsPath)===key);
+      row?.scrollIntoView({block:'center'});
+      (row?.matches('input,textarea')?row:row?.querySelector('input[type=text],textarea'))?.focus({preventScroll:true});return;}
     const del=event.target.closest('[data-cms-delete]');if(del){if(!confirm('Удалить этот элемент из черновика?'))return;const path=JSON.parse(del.dataset.cmsDelete);valueAt(path.slice(0,-1)).splice(Number(path.at(-1)),1);setDirty();render();return;}
     const move=event.target.closest('[data-cms-move]');if(move){const path=JSON.parse(move.dataset.cmsMove),array=valueAt(path.slice(0,-1)),index=Number(path.at(-1)),to=index+Number(move.dataset.direction);if(to<0 || to>=array.length)return;[array[index],array[to]]=[array[to],array[index]];if(array.every(item=>item && typeof item==='object' && 'order' in item))array.forEach((item,i)=>{item.order=i;});setDirty();render();return;}
-    const prop=event.target.closest('[data-cms-add-property]');if(prop){const path=JSON.parse(prop.dataset.cmsAddProperty),select=prop.parentElement.querySelector('select'),key=select.value;valueAt(path)[key]=['required','multiple'].includes(key)?false:'';setDirty();render();return;}
     const copy=event.target.closest('[data-cms-copy]');if(copy){try{await navigator.clipboard.writeText(copy.dataset.cmsCopy);setStatus('Адрес изображения скопирован.');}catch{copy.parentElement.querySelector('input').select();setStatus('Выделен адрес изображения — скопируйте его.');}return;}
-    const restore=event.target.closest('[data-cms-restore]');if(restore){if(!confirm('Вернуть эту сохранённую версию сайта? Текущий черновик будет заменён.'))return;try{const result=await request('/razmetka/api/admin/cms/restore',{method:'POST',body:JSON.stringify({id:restore.dataset.cmsRestore,revision})});cms=result.cms;revision=result.revision;dirty=false;$('#cms-save').disabled=true;setStatus('Предыдущая версия восстановлена.');render();}catch(error){setStatus(error.message,'error');}return;}
+    const restore=event.target.closest('[data-cms-restore]');if(restore){if(!confirm('Вернуть эту сохранённую версию сайта? Текущий черновик будет заменён.'))return;try{const result=await request('/razmetka/api/admin/cms/restore',{method:'POST',body:JSON.stringify({id:restore.dataset.cmsRestore,revision})});cms=result.cms;revision=result.revision;checkpoint();$('#cms-save').disabled=true;setStatus('Предыдущая версия восстановлена.');render();}catch(error){setStatus(error.message,'error');}return;}
     if(event.target.id==='cms-reload'){if(dirty && !confirm('Загрузить настройки с сервера и убрать несохранённые изменения?'))return;load(true);}
     if(event.target.id==='cms-export')downloadConfig();
-    if(event.target.id==='cms-apply-json'){try{const value=JSON.parse($('#cms-json').value);if(!value || typeof value!=='object' || Array.isArray(value) || !value.pages)throw Error('Проверьте структуру конфигурации.');cms=value;setDirty();render();}catch(error){setStatus(error.message,'error');}}
   });
   document.addEventListener('submit',async event=>{
     if(event.target.id==='cms-calc-test'){
@@ -270,7 +386,13 @@
     if(!['image/jpeg','image/png','image/webp'].includes(file.type)){setStatus('Допустимы JPEG, PNG и WebP.','error');return;}
     if(file.size>10*1024*1024){setStatus('Размер изображения — до 10 МБ.','error');return;}
     const button=event.target.querySelector('button');button.disabled=true;
-    try{const encoded=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=reject;reader.readAsDataURL(file);});const result=await request('/razmetka/api/admin/media',{method:'POST',body:JSON.stringify({name:file.name,type:file.type,data:encoded})});const item=result.media || result;setStatus('Изображение загружено: '+(item.url || result.url));renderMedia();}catch(error){setStatus(error.message,'error');}finally{button.disabled=false;}
+    try{const encoded=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=reject;reader.readAsDataURL(file);});const result=await request('/razmetka/api/admin/media',{method:'POST',body:JSON.stringify({name:file.name,type:file.type,data:encoded})});const item=result.media || result;setStatus('Фото загружено');renderMedia();}catch(error){setStatus(error.message,'error');}finally{button.disabled=false;}
+  });
+  $('#parking-prices').addEventListener('click',()=>{
+    document.querySelector('[data-view="cms"]').click();
+    currentTab='calculator';
+    render();
+    editor.querySelector('.cms-tariff input')?.focus();
   });
   $('#cms-save').addEventListener('click',save);
   window.addEventListener('admin-authenticated',()=>load());

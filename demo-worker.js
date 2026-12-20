@@ -1,10 +1,7 @@
-import { validateCMS, safeCMSURL, failure, imageTypes } from './demo-validation.js';
-
+import {adminRoute,decodeFile,json,hydrate,raw} from './shared.js';
+import {failure} from './demo-validation.js';
 const base = new URL(self.registration.scope);
 const stamp = () => new Date().toISOString();
-const json = (value, status = 200, headers = {}) => Response.json(value, {
-  status, headers: { 'Cache-Control': 'no-store', ...headers }
-});
 const str = (value, limit = 4000) => typeof value === 'string' ? value.trim().slice(0, limit) : '';
 const pick = (source, keys) => Object.fromEntries(keys.map(key => [key, str(source[key])]));
 const active = items => items.filter(item => item.enabled !== false)
@@ -12,12 +9,25 @@ const active = items => items.filter(item => item.enabled !== false)
 const scopes = new Map([
   ['new', 'Нанесение впервые'], ['refresh', 'Обновление разметки'], ['relayout', 'Изменение схемы']
 ]);
-const statuses = new Set(['new','contacted','estimate','proposal','negotiation','in_progress','done','rejected']);
-const projectFields = ['title', 'category', 'location', 'year', 'area', 'description', 'image', 'surface', 'duration', 'result'];
-const settingsFields = ['company', 'phone', 'email', 'address', 'hours', 'serviceRegion', 'heroTitle', 'heroText', 'aboutText'];
 const pages = { '': 'home', 'index.html': 'home', 'services.html': 'services', 'projects.html': 'projects',
   'calculator.html': 'calculator', 'contacts.html': 'contacts', 'articles.html': 'articles', 'service.html': 'service' };
 
+let latest, checking, checkedAt=0;
+async function sync(){
+  if(Date.now()-checkedAt<5000)return;
+  if(checking)return checking;
+  checking=(async()=>{
+    try{
+      const response=await fetch(raw+'site.json?t='+Math.floor(Date.now()/5000),{cache:'no-store',signal:AbortSignal.timeout(3500)});
+      if(!response.ok)return;
+      const record=await response.json();
+      if(!Number.isSafeInteger(record.version) || latest?.version>=record.version)return;
+      await transact(true,state=>{if(!state.published || state.published.version<record.version)state.published=record;});
+      latest=record;
+    }catch{}finally{checkedAt=Date.now();checking=null;}
+  })();
+  return checking;
+}
 let connection;
 let defaults;
 function openDatabase() {
@@ -54,7 +64,21 @@ async function transact(write, action) {
         const state = request.result || {
           ...structuredClone(initial), revision: 1, history: [], media: [], leads: [], session: 0
         };
-        response = action(state, blobs);
+        if(!state.siteSchema){
+          state.session=0;
+          state.siteSchema=2;
+          const calc=state.cms.calculator;
+          calc.underground??=structuredClone(initial.cms.calculator.underground);
+          calc.objects=calc.objects.map(s=>s==='Закрытый паркинг'?'Подземный паркинг':s);
+          const old=state.cms.pages.home.elements;
+          state.cms.pages.home.elements=initial.cms.pages.home.elements.map(item=>{
+            const saved=old.find(s=>s.id===item.id);
+            return !saved || (saved.original!==item.original && saved.text===saved.original)?item:saved;
+          });
+        }
+        const published=state.published || {version:1,revision:1};
+        const shared=()=>hydrate(initial,published);
+        response = action(state, blobs, shared);
         if (write) store.put(state, 'site');
       } catch (error) {
         cause = error;
@@ -64,29 +88,6 @@ async function transact(write, action) {
     tx.oncomplete = () => resolve(response);
     tx.onabort = () => reject(cause || tx.error);
   });
-}
-
-function decodeFile(file, allowed, maxMB) {
-  if (!allowed.includes(file?.type)) failure('Этот формат файла не поддерживается.');
-  if (typeof file.data !== 'string' || file.data.length > Math.ceil(maxMB * 1024 * 1024 / 3) * 4) {
-    failure('Размер файла превышает лимит.');
-  }
-  let bytes;
-  try { bytes = Uint8Array.from(atob(file.data), char => char.charCodeAt(0)); }
-  catch { failure('Некорректный файл.'); }
-  if (!bytes.length || bytes.length > maxMB * 1024 * 1024) failure('Размер файла превышает лимит.');
-  const signatures = {
-    'image/jpeg': [255, 216, 255],
-    'image/png': [137, 80, 78, 71, 13, 10, 26, 10],
-    'image/webp': [82, 73, 70, 70],
-    'application/pdf': [37, 80, 68, 70, 45]
-  };
-  if (!signatures[file.type]?.every((byte, i) => byte === bytes[i]) ||
-      (file.type === 'image/webp' && String.fromCharCode(...bytes.slice(8, 12)) !== 'WEBP')) {
-    failure('Содержимое файла не соответствует формату.');
-  }
-  const name = str(file.name, 150).replace(/[\\/\x00-\x1f\x7f]/g, '_') || 'Файл';
-  return { id: crypto.randomUUID(), name, type: file.type, size: bytes.length, bytes };
 }
 
 function addLead(state, blobs, data) {
@@ -119,99 +120,6 @@ function addLead(state, blobs, data) {
   return json({ ok: true, id }, 201);
 }
 
-function saveCMS(state, input, revision, reason = 'save') {
-  if (state.revision !== revision) failure('Настройки уже изменены. Обновите страницу.', 409);
-  const cms = validateCMS(input);
-  state.history.unshift({ id: state.revision, revision: state.revision, createdAt: stamp(), reason, cms: state.cms });
-  state.history = state.history.slice(0, 30);
-  state.cms = cms;
-  state.revision++;
-  return json({ ok: true, cms, revision: state.revision });
-}
-
-function editProject(state, method, data, id) {
-  const index = id ? state.projects.findIndex(project => project.id === id) : -1;
-  if (id && index < 0) failure('Проект не найден.', 404);
-  if (method === 'DELETE') {
-    state.projects.splice(index, 1);
-    return json({ ok: true });
-  }
-  const previous = state.projects[index];
-  const project = {
-    ...pick({ ...previous, ...data }, projectFields),
-    id: id || crypto.randomUUID(), enabled: data.enabled ?? previous?.enabled ?? true,
-    order: Number(data.order ?? previous?.order ?? 0)
-  };
-  if (!project.title || !safeCMSURL(project.image, { image: true })) failure('Проверьте название и адрес изображения.');
-  if (!Number.isFinite(project.order)) failure('Укажите порядок числом.');
-  if (id) state.projects[index] = project;
-  else state.projects.unshift(project);
-  return json({ ok: true, project }, id ? 200 : 201);
-}
-
-function adminRoute(state, blobs, method, route, data) {
-  if (route === 'login' && method === 'POST') {
-    state.session = Date.now() + 8 * 60 * 60 * 1000;
-    return json({ ok: true, role: 'admin' });
-  }
-  if (state.session <= Date.now()) failure('Войдите в демо-админку.', 401);
-  if (route === 'logout' && method === 'POST') {
-    state.session = 0;
-    return json({ ok: true });
-  }
-  if (route === 'me' && method === 'GET') return json({ authenticated: true, role: 'admin' });
-  if (route === 'cms' && method === 'PUT') return saveCMS(state, data.cms, data.revision);
-  if (method === 'GET' && ['cms','cms/export'].includes(route)) {
-    return json({ cms: state.cms, revision: state.revision }, 200, route.endsWith('/export')
-      ? { 'Content-Disposition': 'attachment; filename="razmetka59-cms.json"' } : {});
-  }
-  if (route === 'cms/history' && method === 'GET') {
-    return json({ history: state.history.map(({ cms, ...metadata }) => metadata) });
-  }
-  if (route === 'cms/restore' && method === 'POST') {
-    const version = state.history.find(entry => entry.id === Number(data.id));
-    if (!version) failure('Версия не найдена.', 404);
-    return saveCMS(state, version.cms, data.revision, 'restore');
-  }
-  if (route === 'media' && method === 'POST') {
-    const { bytes, ...info } = decodeFile(data, Object.keys(imageTypes), 10);
-    const filename = info.id + imageTypes[info.type];
-    const media = { ...info, url: base.pathname + 'uploads/' + filename, createdAt: stamp() };
-    blobs.put(new Blob([bytes], { type: info.type }), filename);
-    state.media.unshift(media);
-    return json({ ok: true, media }, 201);
-  }
-  if (method === 'GET' && ['leads','media','prices','settings','projects'].includes(route)) {
-    return json({ [route]: state[route] });
-  }
-  if (route.startsWith('leads/') && method === 'PATCH') {
-    const lead = state.leads.find(item => item.id === route.slice(6));
-    if (!lead) failure('Заявка не найдена.', 404);
-    if (!statuses.has(data.status)) failure('Недопустимый статус.');
-    Object.assign(lead, { status: data.status, note: str(data.note) });
-    return json({ ok: true });
-  }
-  if (route === 'settings' && method === 'PUT') {
-    state.settings = pick(data.settings || {}, settingsFields);
-    return json({ ok: true, settings: state.settings });
-  }
-  if (route === 'prices' && method === 'PUT') {
-    if (!Array.isArray(data.prices) || data.prices.length > 200 ||
-        data.prices.some(item => !item?.id || !Number.isFinite(Number(item.price)) || Number(item.price) < 0)) {
-      failure('Проверьте идентификаторы и значения тарифов.');
-    }
-    state.prices = data.prices.map(item => ({
-      ...pick(item, ['id','category','name','unit','note']), price: Number(item.price)
-    }));
-    return json({ ok: true, prices: state.prices });
-  }
-  if (route === 'projects' && method === 'POST') return editProject(state, method, data);
-  if (route.startsWith('projects/') && ['PUT','DELETE'].includes(method)) {
-    return editProject(state, method, data, route.slice(9));
-  }
-  failure('Маршрут не найден.', 404);
-}
-
 function readBlob(blobs, key, headers) {
   return new Promise(resolve => {
     const request = blobs.get(key);
@@ -227,20 +135,31 @@ async function respond(request, url, path) {
     if (path.startsWith('uploads/') && method === 'GET') {
       return await transact(false, (_, blobs) => readBlob(blobs, path.slice(8), { 'X-Content-Type-Options': 'nosniff' }));
     }
+    if(path==='api/public'||path==='api/version'||path==='page.html')await sync();
     if (!path.startsWith('api/')) {
-      const available = await transact(false, state => path === 'page.html'
-        ? state.cms.customPages?.some(page => page.enabled !== false && page.slug === url.searchParams.get('slug'))
-        : state.cms.pages[pages[path]]?.enabled !== false);
+      const available = await transact(false, (state,_,shared) => {
+        if(!(state.local && state.session>Date.now()))state=shared();
+        return path==='page.html'?state.cms.customPages?.some(page=>page.enabled!==false && page.slug===url.searchParams.get('slug')):state.cms.pages[pages[path]]?.enabled!==false;
+      });
       if (available) return fetch(request);
       return Response.redirect(new URL('404.html', base), 302);
     }
     const data = ['POST','PUT','PATCH'].includes(method) ? await request.json() : {};
-    return await transact(method !== 'GET', (state, blobs) => {
+    return await transact(method !== 'GET', (state, blobs, shared) => {
+      const local=state.local && state.session>Date.now();
+      if(path==='api/admin/login' && !state.local){
+        const site=shared();
+        if(state.revision===1 && !state.media.length && !state.projects.length)Object.assign(state,site);
+        state.local=true;
+      }
+      if(path==='api/admin/logout')state.local=false;
+      if(path==='api/version')return json({version:local?'local-'+state.revision:state.published?.version || 1});
+      if(!local && path==='api/public')state=shared();
       if (path === 'api/public' && method === 'GET') return json({
-        demo: true, settings: state.settings, prices: state.prices, projects: active(state.projects),
+        demo: true, version: local?'local-'+state.revision:state.version, settings: state.settings, prices: state.prices, projects: active(state.projects),
         cms: state.cms, services: active(state.cms.services), faq: active(state.cms.faq)
       });
-      if (path === 'api/leads' && method === 'POST') return addLead(state, blobs, data);
+      if (path === 'api/leads' && method === 'POST') return addLead(local?state:{...state,cms:shared().cms}, blobs, data);
       if (path.startsWith('api/admin/files/') && method === 'GET') {
         if (state.session <= Date.now()) failure('Войдите в демо-админку.', 401);
         const id = path.slice('api/admin/files/'.length);
