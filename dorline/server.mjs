@@ -80,7 +80,11 @@ if (!get('adminPassword')) {
  set('adminPassword', {salt, hash:scryptSync(password, salt, 64).toString('hex')});
  console.log('Пароль администратора сохранён.');
 }
-const audit = (action, detail='') => db.prepare('INSERT INTO audit(at,action,detail) VALUES (?,?,?)').run(new Date().toISOString(), action, String(detail).slice(0,500));
+let siteVersion=randomUUID();
+const audit = (action, detail='') => {
+ if(/^(cms_updated|cms_restored|settings_updated|prices_updated|project_)/.test(action))siteVersion=randomUUID();
+ return db.prepare('INSERT INTO audit(at,action,detail) VALUES (?,?,?)').run(new Date().toISOString(), action, String(detail).slice(0,500));
+};
 const cmsStore = createCMSStore({db,get,set,root});
 const rates = new Map();
 function limited(key, max, period) {
@@ -172,8 +176,9 @@ const server = http.createServer(async (req,res)=>{
     let origin; try { origin = new URL(req.headers.origin); } catch { return reply(res,403,{error:'Недопустимый источник'}); }
     if (origin.host !== req.headers.host || !['http:','https:'].includes(origin.protocol)) return reply(res,403,{error:'Недопустимый источник'});
    }
+   if (method==='GET' && path==='/api/version') return reply(res,200,{version:siteVersion});
    if (method==='GET' && path==='/api/public') {
-     const data={...Object.fromEntries(['settings','prices'].map(k=>[k,get(k)])),projects:(get('projects')||[]).filter(p=>p.enabled!==false).sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0)),...cmsStore.publicData()};
+     const data={version:siteVersion,...Object.fromEntries(['settings','prices'].map(k=>[k,get(k)])),projects:(get('projects')||[]).filter(p=>p.enabled!==false).sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0)),...cmsStore.publicData()};
      return sendPublic(req,res,200,mime['.json'],JSON.stringify(data));
    }
    if (method==='POST' && path==='/api/leads') {

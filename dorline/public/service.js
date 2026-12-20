@@ -16,9 +16,20 @@
     if(!introElement.hidden)introElement.textContent=intro;
     setText('#service-uses',service.uses ?? fallback.uses ?? '');
     setText('#service-materials',service.materials ?? fallback.materials ?? '');
-    const price=(data.prices || []).find(item=>item.id===(service.priceId || fallback.price || 'paint'));
+    const rate=data.cms?.calculator?.underground?.rate;
+    const price=id==='underground' && rate?{price:rate,unit:'м²'}:(data.prices || []).find(item=>item.id===(service.priceId || fallback.price || 'paint'));
     if(service.priceText!==undefined)setText('#service-price',service.priceText);
     else if(price)setText('#service-price',`${labels.serviceRate || 'Предварительный тариф'}: ${Number(price.price).toLocaleString('ru-RU')} ₽ / ${price.unit}. ${labels.serviceRateNote || 'Стоимость зависит от объёма и условий.'}`);
+    const calc=document.querySelector('.detail-actions a[href="/calculator.html"]');
+    if(calc && id==='underground')calc.href='/calculator.html?object=underground';
+    if(calc && id==='parking' && data.services.some(item=>item.id==='underground')){
+      const other=document.createElement('a');
+      other.href='/calculator.html?object=underground';
+      other.textContent='Подземный паркинг';
+      other.className=calc.className;
+      calc.textContent='Открытая парковка';
+      calc.after(other);
+    }
     const visual=document.querySelector('.detail-visual');
     const cover=document.createElement('img');
     cover.src=window.serviceCover(service); cover.alt=''; cover.decoding='async'; cover.fetchPriority='high';

@@ -1350,7 +1350,7 @@
         },
         {
           "id": "home-e49",
-          "label": "cms-copy: Парковки",
+          "label": "cms-copy: Парковки и паркинги",
           "tag": "cms-copy",
           "attrs": {},
           "visible": true,
@@ -1371,8 +1371,8 @@
             "gap": "",
             "gridTemplateColumns": ""
           },
-          "text": "Парковки",
-          "original": "Парковки"
+          "text": "Парковки и паркинги",
+          "original": "Парковки и паркинги"
         },
         {
           "id": "home-e50",
@@ -1401,7 +1401,7 @@
         },
         {
           "id": "home-e51",
-          "label": "cms-copy: Места, номера и переходы.",
+          "label": "cms-copy: На улице и под землёй.",
           "tag": "cms-copy",
           "attrs": {},
           "visible": true,
@@ -1422,8 +1422,8 @@
             "gap": "",
             "gridTemplateColumns": ""
           },
-          "text": "Места, номера и переходы.",
-          "original": "Места, номера и переходы."
+          "text": "На улице и под землёй.",
+          "original": "На улице и под землёй."
         },
         {
           "id": "home-e52",
@@ -1503,315 +1503,6 @@
         },
         {
           "id": "home-e55",
-          "label": "Текст",
-          "tag": "cms-copy",
-          "attrs": {},
-          "visible": true,
-          "order": null,
-          "style": {
-            "color": "",
-            "backgroundColor": "",
-            "fontSize": "",
-            "fontWeight": "",
-            "lineHeight": "",
-            "textAlign": "",
-            "padding": "",
-            "margin": "",
-            "borderRadius": "",
-            "width": "",
-            "maxWidth": "",
-            "height": "",
-            "gap": "",
-            "gridTemplateColumns": ""
-          },
-          "text": "",
-          "original": ""
-        },
-        {
-          "id": "home-e56",
-          "label": "a: ВНУТРИ ЗДАНИЙПаркингиМеста, стрелки и проезды.Подробнее",
-          "tag": "a",
-          "attrs": {
-            "href": "/service.html?id=underground"
-          },
-          "originalAttrs": {
-            "href": "/service.html?id=underground"
-          },
-          "visible": true,
-          "order": null,
-          "style": {
-            "color": "",
-            "backgroundColor": "",
-            "fontSize": "",
-            "fontWeight": "",
-            "lineHeight": "",
-            "textAlign": "",
-            "padding": "",
-            "margin": "",
-            "borderRadius": "",
-            "width": "",
-            "maxWidth": "",
-            "height": "",
-            "gap": "",
-            "gridTemplateColumns": ""
-          }
-        },
-        {
-          "id": "home-e176",
-          "label": "i service-symbol",
-          "tag": "i",
-          "attrs": {},
-          "originalAttrs": {},
-          "visible": true,
-          "order": null,
-          "style": {
-            "color": "",
-            "backgroundColor": "",
-            "fontSize": "",
-            "fontWeight": "",
-            "lineHeight": "",
-            "textAlign": "",
-            "padding": "",
-            "margin": "",
-            "borderRadius": "",
-            "width": "",
-            "maxWidth": "",
-            "height": "",
-            "gap": "",
-            "gridTemplateColumns": ""
-          }
-        },
-        {
-          "id": "home-e57",
-          "label": "span: ВНУТРИ ЗДАНИЙ",
-          "tag": "span",
-          "attrs": {},
-          "originalAttrs": {},
-          "visible": true,
-          "order": null,
-          "style": {
-            "color": "",
-            "backgroundColor": "",
-            "fontSize": "",
-            "fontWeight": "",
-            "lineHeight": "",
-            "textAlign": "",
-            "padding": "",
-            "margin": "",
-            "borderRadius": "",
-            "width": "",
-            "maxWidth": "",
-            "height": "",
-            "gap": "",
-            "gridTemplateColumns": ""
-          }
-        },
-        {
-          "id": "home-e58",
-          "label": "cms-copy: ВНУТРИ ЗДАНИЙ",
-          "tag": "cms-copy",
-          "attrs": {},
-          "visible": true,
-          "order": null,
-          "style": {
-            "color": "",
-            "backgroundColor": "",
-            "fontSize": "",
-            "fontWeight": "",
-            "lineHeight": "",
-            "textAlign": "",
-            "padding": "",
-            "margin": "",
-            "borderRadius": "",
-            "width": "",
-            "maxWidth": "",
-            "height": "",
-            "gap": "",
-            "gridTemplateColumns": ""
-          },
-          "text": "ВНУТРИ ЗДАНИЙ",
-          "original": "ВНУТРИ ЗДАНИЙ"
-        },
-        {
-          "id": "home-e59",
-          "label": "h3: Паркинги",
-          "tag": "h3",
-          "attrs": {},
-          "originalAttrs": {},
-          "visible": true,
-          "order": null,
-          "style": {
-            "color": "",
-            "backgroundColor": "",
-            "fontSize": "",
-            "fontWeight": "",
-            "lineHeight": "",
-            "textAlign": "",
-            "padding": "",
-            "margin": "",
-            "borderRadius": "",
-            "width": "",
-            "maxWidth": "",
-            "height": "",
-            "gap": "",
-            "gridTemplateColumns": ""
-          }
-        },
-        {
-          "id": "home-e60",
-          "label": "cms-copy: Паркинги",
-          "tag": "cms-copy",
-          "attrs": {},
-          "visible": true,
-          "order": null,
-          "style": {
-            "color": "",
-            "backgroundColor": "",
-            "fontSize": "",
-            "fontWeight": "",
-            "lineHeight": "",
-            "textAlign": "",
-            "padding": "",
-            "margin": "",
-            "borderRadius": "",
-            "width": "",
-            "maxWidth": "",
-            "height": "",
-            "gap": "",
-            "gridTemplateColumns": ""
-          },
-          "text": "Паркинги",
-          "original": "Паркинги"
-        },
-        {
-          "id": "home-e61",
-          "label": "p: Места, стрелки и проезды.",
-          "tag": "p",
-          "attrs": {},
-          "originalAttrs": {},
-          "visible": true,
-          "order": null,
-          "style": {
-            "color": "",
-            "backgroundColor": "",
-            "fontSize": "",
-            "fontWeight": "",
-            "lineHeight": "",
-            "textAlign": "",
-            "padding": "",
-            "margin": "",
-            "borderRadius": "",
-            "width": "",
-            "maxWidth": "",
-            "height": "",
-            "gap": "",
-            "gridTemplateColumns": ""
-          }
-        },
-        {
-          "id": "home-e62",
-          "label": "cms-copy: Места, стрелки и проезды.",
-          "tag": "cms-copy",
-          "attrs": {},
-          "visible": true,
-          "order": null,
-          "style": {
-            "color": "",
-            "backgroundColor": "",
-            "fontSize": "",
-            "fontWeight": "",
-            "lineHeight": "",
-            "textAlign": "",
-            "padding": "",
-            "margin": "",
-            "borderRadius": "",
-            "width": "",
-            "maxWidth": "",
-            "height": "",
-            "gap": "",
-            "gridTemplateColumns": ""
-          },
-          "text": "Места, стрелки и проезды.",
-          "original": "Места, стрелки и проезды."
-        },
-        {
-          "id": "home-e63",
-          "label": "span: Подробнее",
-          "tag": "span",
-          "attrs": {},
-          "originalAttrs": {},
-          "visible": true,
-          "order": null,
-          "style": {
-            "color": "",
-            "backgroundColor": "",
-            "fontSize": "",
-            "fontWeight": "",
-            "lineHeight": "",
-            "textAlign": "",
-            "padding": "",
-            "margin": "",
-            "borderRadius": "",
-            "width": "",
-            "maxWidth": "",
-            "height": "",
-            "gap": "",
-            "gridTemplateColumns": ""
-          }
-        },
-        {
-          "id": "home-e64",
-          "label": "cms-copy: Подробнее",
-          "tag": "cms-copy",
-          "attrs": {},
-          "visible": true,
-          "order": null,
-          "style": {
-            "color": "",
-            "backgroundColor": "",
-            "fontSize": "",
-            "fontWeight": "",
-            "lineHeight": "",
-            "textAlign": "",
-            "padding": "",
-            "margin": "",
-            "borderRadius": "",
-            "width": "",
-            "maxWidth": "",
-            "height": "",
-            "gap": "",
-            "gridTemplateColumns": ""
-          },
-          "text": "Подробнее ",
-          "original": "Подробнее "
-        },
-        {
-          "id": "home-e65",
-          "label": "b road-mark",
-          "tag": "b",
-          "attrs": {},
-          "originalAttrs": {},
-          "visible": true,
-          "order": null,
-          "style": {
-            "color": "",
-            "backgroundColor": "",
-            "fontSize": "",
-            "fontWeight": "",
-            "lineHeight": "",
-            "textAlign": "",
-            "padding": "",
-            "margin": "",
-            "borderRadius": "",
-            "width": "",
-            "maxWidth": "",
-            "height": "",
-            "gap": "",
-            "gridTemplateColumns": ""
-          }
-        },
-        {
-          "id": "home-e66",
           "label": "Текст",
           "tag": "cms-copy",
           "attrs": {},
@@ -6734,7 +6425,7 @@
         },
         {
           "id": "calculator-e32",
-          "label": "option: Закрытый паркинг",
+          "label": "option: Подземный паркинг",
           "tag": "option",
           "attrs": {},
           "originalAttrs": {},
@@ -6756,8 +6447,8 @@
             "gap": "",
             "gridTemplateColumns": ""
           },
-          "text": "Закрытый паркинг",
-          "original": "Закрытый паркинг"
+          "text": "Подземный паркинг",
+          "original": "Подземный паркинг"
         },
         {
           "id": "calculator-e33",

@@ -19,7 +19,8 @@
   "widthDefault": 10,
   "printEnabled": true,
   "requestEnabled": true,
-  "objects": ["Парковка", "Закрытый паркинг", "Склад", "Территория предприятия", "Проезды"],
+  "objects": ["Парковка", "Подземный паркинг", "Склад", "Территория предприятия", "Проезды"],
+  "underground": {"rate":150,"minimum":10000,"departure":3000,"areaPerPlace":0.5},
   "units": [
     {"id":"places","label":"Количество машиномест","formula":"amount * factor","factorPriceId":"place_area","factor":0.5,"requiresWidth":false,"min":1,"max":1000000,"step":1,"enabled":true},
     {"id":"length","label":"Длина линий, м","formula":"amount * width / 100","factorPriceId":"","factor":1,"requiresWidth":true,"min":0.01,"max":1000000,"step":"any","enabled":true},

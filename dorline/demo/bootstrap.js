@@ -1,19 +1,9 @@
 const directory = new URL('.', import.meta.url);
 
-function prepareLogin() {
-  const form = document.getElementById('login-form');
-  if (!form) return;
-  const password = form.elements.password;
-  password.required = false;
-  password.hidden = true;
-  password.removeAttribute('autofocus');
-  form.querySelector('label').hidden = true;
-  form.querySelector('button').firstChild.textContent = 'Открыть демо-админку ';
-}
 
 async function connect() {
   if (!navigator.serviceWorker) throw Error('Для демо нужен браузер с поддержкой Service Worker.');
-  await navigator.serviceWorker.register(new URL('demo-worker.js', directory), { type: 'module' });
+  await navigator.serviceWorker.register(new URL('demo-worker.js', directory), { type: 'module',updateViaCache:'none' });
   if (!navigator.serviceWorker.controller) {
     await new Promise((resolve, reject) => {
       const onControl = () => {
@@ -42,7 +32,10 @@ async function run() {
     location.replace(new URL('404.html', directory));
     return;
   }
-  prepareLogin();
+  if(document.getElementById('login-form')){
+    const {prepareLogin}=await import('./owner.js');
+    prepareLogin();
+  }
   for (const placeholder of document.querySelectorAll('script[data-demo-src]')) {
     await new Promise((resolve, reject) => {
       const script = document.createElement('script');

@@ -72,7 +72,7 @@ const rewriteJSON = value => {
 };
 
 function rewriteSource(path, content) {
-  const rootLiteralIsURL = ['site.js', 'cms-client.js'].includes(path) || path.endsWith('.html');
+  const rootLiteralIsURL = ['site.js', 'cms-client.js', 'admin-cms.js'].includes(path) || path.endsWith('.html');
   return content.replace(/(["'`]|url\()(\/(?!\/)[\w/.?&=%#-]*)/g, (original, quote, source, offset) => {
     if (source === '/' && (!rootLiteralIsURL || content[offset + original.length] !== quote)) return original;
     return quote + relocate(source);
@@ -84,7 +84,7 @@ const releaseHash = createHash('sha256');
 for (const path of names.filter(name => /\.(?:html|css|js|json)$/.test(name)).sort()) {
   releaseHash.update(await readFile(join(publicRoot, path)));
 }
-for (const path of ['tools/build-pages.mjs','demo/bootstrap.js','demo/worker.js','demo/style.css','cms-validation.mjs']) {
+for (const path of ['tools/build-pages.mjs','demo/bootstrap.js','demo/shared.js','demo/owner.js','demo/worker.js','demo/style.css','cms-validation.mjs']) {
   releaseHash.update(await readFile(join(root, path)));
 }
 const version = '?v=' + releaseHash.digest('hex').slice(0, 12);
@@ -109,10 +109,12 @@ for (const path of names) {
   await writeFile(target, content);
 }
 for (const [source, target] of [
+  ['demo/shared.js','shared.js'],['demo/owner.js','owner.js'],
   ['demo/worker.js','demo-worker.js'], ['demo/bootstrap.js','demo-bootstrap.js'],
   ['demo/style.css','demo.css'], ['cms-validation.mjs','demo-validation.js']
 ]) await copyFile(join(root, source), join(output, target));
 const defaults = await readDefaults();
+delete defaults.version;
 defaults.cms.forms.successMessage = 'Тестовая заявка №{id} сохранена.';
 await writeFile(join(output, 'demo-defaults.json'), JSON.stringify(rewriteJSON(defaults)));
 await writeFile(join(output, '.nojekyll'), '');

@@ -59,6 +59,12 @@ export function createCMSDefaults({get,root}) {
   const seedValue=seed.cms||seed;
   for(const [key,value] of Object.entries(seedValue))if(value!==undefined){if(object(value)&&object(result[key]))result[key]=mergeMissing(clone(value),result[key]);else result[key]=clone(value);}
   // Collection files are canonical initial copies, and are not changed on subsequent saves.
+  const prices=get('prices') || [];
+  const underground=result.calculator.underground;
+  for(const [field,id] of Object.entries({rate:result.calculator.ratePriceId,minimum:'minimum',departure:'departure',areaPerPlace:'place_area'})){
+    const row=prices.find(p=>p.id===id);
+    if(row && underground) underground[field]=Number(row.price);
+  }
   return validateCMS(result);
 }
 
@@ -88,6 +94,7 @@ export function createCMSStore({db,get,set,root}) {
     for (const photo of cms.gallery.items || []) {
       if (photo.category === undefined && categories.get(photo.image)) photo.category = categories.get(photo.image);
     }
+    if(Array.isArray(cms.calculator.objects))cms.calculator.objects=cms.calculator.objects.map(name=>name==='Закрытый паркинг'?'Подземный паркинг':name);
     const savedPlaces = cms.calculator.units?.find(unit=>unit.id==='places');
     const defaultPlaces = initial.calculator.units?.find(unit=>unit.id==='places');
     if(savedPlaces && defaultPlaces) updateDefaultFields(savedPlaces,{min:0.01,step:'any'},defaultPlaces);
@@ -104,9 +111,9 @@ export function createCMSStore({db,get,set,root}) {
     // Keep template defaults up to date while retaining each edited value.
     for(const [id,page] of Object.entries(initial.pages)){
       const target=cms.pages[id];if(!target)continue;
-      // These controls belonged to the old manual cover slider.
+      // Retired cover controls and the merged parking card.
       if(id==='home' && Array.isArray(target.elements)) {
-        target.elements=target.elements.filter(element=>!/^home-e17[1-4]$/.test(element.id));
+        target.elements=target.elements.filter(element=>!/^home-e(5[6-9]|6[0-6]|17[1-46])$/.test(element.id));
       }
       const known=new Map((target.elements||[]).map(element=>[element.id,element]));
       for(const element of page.elements||[]){

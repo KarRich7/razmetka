@@ -137,7 +137,7 @@
     if (hint) hint.textContent = 'По желанию · ' + fileTypes(formConfig.allowedTypes) + ' · ' + say('filesHint','До {maxFiles} файлов по {maxFileMB} МБ');
     $('#lead-service').innerHTML = `<option>${escapeHTML(say('generalServiceLabel','Общая консультация'))}</option>` + data.services.map(service => `<option>${escapeHTML(service.title)}</option>`).join('');
     serviceSelect.append(otherOption);
-    const objectServices = {'Парковка':'parking','Закрытый паркинг':'underground','Склад':'warehouse','Территория предприятия':'territory','Проезды':'road'};
+    const objectServices = {'Парковка':'parking','Подземный паркинг':'underground','Закрытый паркинг':'underground','Склад':'warehouse','Территория предприятия':'territory','Проезды':'road'};
     const service = request.get('service') || objectServices[calculation?.object];
     const serviceTitle = data.services.find(item => item.id === service)?.title || service;
     if (serviceTitle && [...serviceSelect.options].some(option => option.value === serviceTitle)) {

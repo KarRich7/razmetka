@@ -48,9 +48,11 @@
     if(unit.id==='places' && !Number.isInteger(amount))throw Error('Укажите целое число машиномест.');
     if(amount<=0 || amount<Number(unit.min ?? 0) || amount>Number(unit.max ?? 1000000))throw Error('Объём вне допустимого диапазона');
     if(unit.requiresWidth && (width<Number(config.widthMin ?? 1)||width>Number(config.widthMax ?? 100)))throw Error('Ширина линии вне допустимого диапазона');
-    const factor=price(unit.factorPriceId,unit.factor ?? 1,'площадь на единицу');
+    const underground=['Подземный паркинг','Закрытый паркинг'].includes(input.objectType ?? input.object);
+    const tariff=underground && config.underground;
+    const factor=tariff && unit.id==='places'?price(null,tariff.areaPerPlace,'площадь на место'):price(unit.factorPriceId,unit.factor ?? 1,'площадь на единицу');
     const area=evaluate(unit.formula || 'amount',{amount,width,factor});if(area<=0)throw Error('Площадь разметки должна быть больше нуля');
-    const rate=price(config.ratePriceId,config.rate ?? 0,'тариф');
+    const rate=tariff?price(null,tariff.rate,"подземный паркинг"):price(config.ratePriceId,config.rate ?? 0,'тариф');
     const base=area*rate;
     const selectCoefficient=(list,id,name)=>{const row=(list || []).find(item=>item.enabled!==false && String(item.id)===String(id));if(!row)throw Error(`Выберите ${name}`);return price(row.priceId,row.value ?? 1,name);};
     const surface=selectCoefficient(config.surfaces,input.surface,'поверхность');
@@ -70,12 +72,12 @@
       }
       extras+=total;return {name:item.label || item.id,id:item.id,amount:total,quantity,rate:value,mode:item.mode || 'fixed'};
     });
-    const departure=price(config.departurePriceId,config.departure ?? 0,'выезд'),minimum=price(config.minimumPriceId,config.minimum ?? 0,'минимальный заказ'),vat=price(config.vatPriceId,config.vat ?? 0,'НДС');
+    const departure=tariff?price(null,tariff.departure,"выезд"):price(config.departurePriceId,config.departure ?? 0,'выезд'),minimum=tariff?price(null,tariff.minimum,"минимальный заказ"):price(config.minimumPriceId,config.minimum ?? 0,'минимальный заказ'),vat=price(config.vatPriceId,config.vat ?? 0,'НДС');
     const vars={amount,width,factor,area,rate,base,extras,surface,region,night,departure,minimum,vat};
     const total=evaluate(config.formula,vars);if(total<0)throw Error('Стоимость не может быть отрицательной');
     const precision=Math.max(0,Math.min(4,Math.trunc(Number(config.precision)||0))),scale=10**precision;
     const roundingModes={round:Math.round,ceil:Math.ceil,floor:Math.floor,none:value=>value};const roundingMode=config.rounding || 'round';if(!Object.prototype.hasOwnProperty.call(roundingModes,roundingMode))throw Error('Неверное округление');const rounding=roundingModes[roundingMode];
-    return {object:String(input.object || ''),material:String(config.materialLabel || 'Краска'),unit:input.unit,amount,width,area:Math.round(area*10000)/10000,base,extras:details,surface,region,night,departure,minimum,vat,total:rounding(total*scale)/scale,formula:config.formula,currency:config.currency || 'RUB',variables:vars};
+    return {underground,object:String(input.object || ''),material:String(config.materialLabel || 'Краска'),unit:input.unit,amount,width,area:Math.round(area*10000)/10000,base,extras:details,surface,region,night,departure,minimum,vat,total:rounding(total*scale)/scale,formula:config.formula,currency:config.currency || 'RUB',variables:vars};
   }
   return {evaluate,calculate,variables:[...variables]};
 });
