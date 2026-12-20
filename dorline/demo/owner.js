@@ -1,7 +1,6 @@
-import {adminRoute,branch,decodeFile,hydrate,imageTypes,json,raw,snapshot} from './shared.js';
+import {adminRoute,branch,repo,decode,decodeFile,hydrate,imageTypes,json,raw,snapshot} from './shared.js';
 import {failure} from './demo-validation.js';
 
-const repo='https://api.github.com/repos/KarRich7/razmetka';
 const directory=new URL('.',import.meta.url);
 const encode=text=>{
   const bytes=new TextEncoder().encode(text);
@@ -10,7 +9,6 @@ const encode=text=>{
   for(let i=0;i<bytes.length;i+=16384)s+=String.fromCharCode(...bytes.subarray(i,i+16384));
   return btoa(s);
 };
-const decode=content=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(content),c=>c.charCodeAt(0))));
 
 export async function connectOwner(token){
   if(!/^github_pat_[A-Za-z0-9_]+$/.test(token))failure('Введите ключ доступа GitHub для этого репозитория.');

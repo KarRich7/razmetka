@@ -112,7 +112,12 @@ for (const [source, target] of [
   ['demo/shared.js','shared.js'],['demo/owner.js','owner.js'],
   ['demo/worker.js','demo-worker.js'], ['demo/bootstrap.js','demo-bootstrap.js'],
   ['demo/style.css','demo.css'], ['cms-validation.mjs','demo-validation.js']
-]) await copyFile(join(root, source), join(output, target));
+]) {
+  if(['demo-worker.js','owner.js'].includes(target)){
+    const module=await readFile(join(root,source),'utf8');
+    await writeFile(join(output,target),module.replace("'./shared.js'","'./shared.js"+version+"'"));
+  }else await copyFile(join(root,source),join(output,target));
+}
 const defaults = await readDefaults();
 delete defaults.version;
 defaults.cms.forms.successMessage = 'Тестовая заявка №{id} сохранена.';

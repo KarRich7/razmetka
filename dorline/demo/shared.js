@@ -129,6 +129,10 @@ function adminRoute(state, blobs, method, route, data) {
 
 export {adminRoute, decodeFile, json, imageTypes};
 export const branch='site-data';
+export const repo='https://api.github.com/repos/KarRich7/razmetka';
+export function decode(content){
+  return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(content),c=>c.charCodeAt(0))));
+}
 export const raw='https://raw.githubusercontent.com/KarRich7/razmetka/'+branch+'/';
 const different=(a,b)=>JSON.stringify(a)!==JSON.stringify(b);
 
