@@ -83,6 +83,7 @@ export function prepareLogin(){
   mode.className='owner-mode';
   mode.textContent='Только в этом браузере';
   document.querySelector('.sidebar-bottom').prepend(mode);
+  document.querySelector('#cms-save').textContent='Сохранить у меня';
   const local=form.querySelector('#try-editor');
   local.onclick=()=>{password.value='';password.required=false;form.requestSubmit();password.required=true;};
   window.adminFetch=async(url,options={})=>{
@@ -105,7 +106,7 @@ export function prepareLogin(){
       }
       if(route==='logout'){
         owner=null;window.localOnly=true;
-        const res=await fetch(url,options);
+        const res=await fetch(url,{...options,body:'{}'});
         if(res.ok)location.reload();
         return res;
       }

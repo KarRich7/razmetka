@@ -33,7 +33,7 @@ async function run() {
     return;
   }
   if(document.getElementById('login-form')){
-    const {prepareLogin}=await import('./owner.js');
+    const {prepareLogin}=await import('./owner.js'+new URL(import.meta.url).search);
     prepareLogin();
   }
   for (const placeholder of document.querySelectorAll('script[data-demo-src]')) {

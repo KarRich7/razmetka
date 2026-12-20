@@ -109,7 +109,11 @@
 .cms-group .cms-inline-add > * { min-width: 0; }
 .cms-image-tools .cms-image-picker { cursor: pointer; }
 .cms-editor-heading { font-size: 14px; line-height: 1.5; margin-bottom: 16px; }
-.cms-group .cms-json { font-size: 13px; }
+.cms-group .cms-tariff input{background:#fff}
+.cms-group .cms-tariff .is-changed input{border-color:#bb8f04;background:#fffbea}
+#view-cms .page-heading{position:sticky;top:0;background:var(--pale,#f5f6f7);padding-block:12px;z-index:5}
+@media(min-width:841px){.cms-tabs{top:100px;max-height:calc(100dvh - 120px)}#cms-editor :is(details,input,textarea,select){scroll-margin-top:120px}}
+@media(max-width:840px){#view-cms .page-heading{position:static}}
 @media(max-width:840px) {
   .cms-tabs { position: sticky; z-index: 3; top: 6px; flex-direction: row; max-width: 100%; scrollbar-width: thin; }
   .cms-tabs button { white-space: nowrap; flex: none; }

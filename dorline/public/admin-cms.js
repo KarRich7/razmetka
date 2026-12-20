@@ -107,6 +107,7 @@
     try{
       sessionStorage.setItem(key,JSON.stringify(cms));
       const url=new URL(pageLinks[target],location.origin);
+      if(target==='calculator' && saved && JSON.stringify(cms.calculator.underground)!==JSON.stringify(saved.calculator.underground))url.searchParams.set('object','underground');
       url.searchParams.set('preview',key);
       const child=window.open(url.href,'_blank');
       if(child)child.opener=null;
@@ -160,6 +161,10 @@
     if(!scalar)return branchHTML(value,path,key);
     const title=path[1]==='objects'?'Объект':path[1]==='underground'?({rate:'Цена за м², ₽',minimum:'Минимальный заказ, ₽',departure:'Выезд, ₽',areaPerPlace:'Линии на одно место, м²'}[key] || label(key)):label(key), boolean=typeof value==='boolean', number=typeof value==='number', nullable=value===null;
     const common=`data-cms-path="${pathAttr(path)}" data-kind="${boolean?'boolean':number?'number':nullable?'nullable':'string'}"`;
+    if(path[1]==='underground' && number){
+      const positive=['areaPerPlace','rate'].includes(key);
+      return `<label class="cms-field"><span>${esc(title)}</span><input type="number" ${common} required step="any" min="${positive?'0.0001':'0'}" value="${esc(value)}"></label>`;
+    }
     if(path[1]==='objects' && ['Парковка','Подземный паркинг'].includes(value))return '<strong>'+esc(value)+'</strong>';
     if(boolean)return `<label class="cms-field is-checkbox"><input type="checkbox" ${common}${value?' checked':''}><span>${esc(title)}</span></label>`;
     if(typeof value==='string' && ['logo','favicon','image','src','icon'].includes(key)){
@@ -195,7 +200,7 @@
     }
     return `<label class="cms-field${color?' is-color':''}"><span>${esc(title)}</span>${control}</label>`;
   }
-  function itemTitle(item,index,key) { if(item && typeof item==='object')return item.label || item.title || item.question || item.name || (item.id?label(item.id):'') || `${label(key)} ${index+1}`;return String(item || `${label(key)} ${index+1}`).slice(0,100); }
+  function itemTitle(item,index,key) { if(item && typeof item==='object')return item.label || item.title || item.question || item.name || item.text?.slice(0,55) || `${label(key)} ${index+1}`;return String(item || `${label(key)} ${index+1}`).slice(0,100); }
   function detailsHTML(value,path,title,item=false,index=0) {
     const pathString=JSON.stringify(path), isOpen=opened.has(pathString);
     const muted = value && typeof value==='object' && (value.enabled===false || value.visible===false);
@@ -226,6 +231,10 @@
     for (const [key, item] of Object.entries(value || {})) {
       if (['original','originalAttrs','id','tag','style','order','slug','formula','step','currency','locale','schemaVersion','pattern'].includes(key)) continue;
       if (key==='icon' && path[0]==='services')continue;
+      if (path[0]==='calculator' && path[1]!=='underground'){
+        const source={value:'priceId',factor:'factorPriceId',rate:'ratePriceId',minimum:'minimumPriceId',departure:'departurePriceId',vat:'vatPriceId'}[key];
+        if(source && value[source] && typeof state!=='undefined' && state.prices.some(row=>row.id===value[source]))continue;
+      }
       if (path[0]==='calculator' && path.length===1 && key==='underground')continue;
       if (path.includes('blocks') && ((key==='image' && value.type!=='image') || (['url','label'].includes(key) && value.type!=='cta')))continue;
       if (typeof item==='string' && /\{\w+\}/.test(item))continue;
@@ -335,7 +344,7 @@
       if(heading && ['text','label','title','question'].includes(path.at(-1)))heading.textContent=value || 'Без названия';
       field.closest?.('.cms-field')?.classList.toggle('is-changed',path.reduce((v,k)=>v?.[k],saved)!==value);
       updateImagePreview(field.closest?.('.cms-image-field'),value);
-      if(path.at(-1)==='type'||field.value==='__other')render();}catch(error){setStatus(error.message,'error');}
+      if(path.at(-1)==='type'||/priceId$/i.test(path.at(-1))||field.value==='__other')render();}catch(error){setStatus(error.message,'error');}
   });
   document.addEventListener('change', event=>{
     if(event.target.matches('[data-cms-image-path]'))uploadForField(event.target);
