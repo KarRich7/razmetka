@@ -144,7 +144,7 @@ async function respond(request, url, path) {
       if (available) return fetch(request);
       return Response.redirect(new URL('404.html', base), 302);
     }
-    const data = ['POST','PUT','PATCH'].includes(method) ? await request.json() : {};
+    const data = ['POST','PUT','PATCH'].includes(method) && request.body ? await request.json() : {};
     return await transact(method !== 'GET', (state, blobs, shared) => {
       const local=state.local && state.session>Date.now();
       if(path==='api/admin/login' && !state.local){
