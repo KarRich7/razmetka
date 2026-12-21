@@ -1,4 +1,4 @@
-import {decodeFile,json,hydrate,raw,repo,branch,decode} from './shared.js?v=e39a98a3d10f';
+import {decodeFile,json,hydrate,raw,repo,branch,decode} from './shared.js?v=c00daa6334dc';
 import {failure} from './demo-validation.js';
 const base = new URL(self.registration.scope);
 const stamp = () => new Date().toISOString();

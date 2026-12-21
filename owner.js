@@ -1,4 +1,4 @@
-import {adminRoute,branch,repo,decode,decodeFile,hydrate,imageTypes,json,raw,snapshot} from './shared.js?v=e39a98a3d10f';
+import {adminRoute,branch,repo,decode,decodeFile,hydrate,imageTypes,json,raw,snapshot} from './shared.js?v=c00daa6334dc';
 import {failure} from './demo-validation.js';
 
 const directory=new URL('.',import.meta.url);

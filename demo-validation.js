@@ -89,6 +89,22 @@ export function validateCMS(input) {
     });
   }
   if(input.gallery.items!==undefined){if(!Array.isArray(input.gallery.items))failure('Галерея должна содержать список items');input.gallery.items.forEach((item,i)=>{if(!object(item))failure('Некорректная фотография');checkURL(item.image,`gallery.items.${i}.image`,true);checkURL(item.source,`gallery.items.${i}.source`);});}
+  const groupIds=new Set(), groupNames=new Set();
+  const groups=input.gallery.groups ?? [];
+  if(!Array.isArray(groups))failure('Некорректный список групп фотографий');
+  for(const group of groups){
+    if(!object(group) || typeof group.id!=='string' || !/^[a-zA-Z0-9_-]{1,100}$/.test(group.id) || groupIds.has(group.id))failure('Некорректный идентификатор группы');
+    if(typeof group.title!=='string' || !group.title.trim() || group.title.length>80)failure('Укажите название группы до 80 символов');
+    if(typeof group.album!=='boolean' || typeof group.parent!=='string' || (group.parent && !Object.hasOwn(input.categories || {},group.parent)))failure('Проверьте раздел и вид группы');
+    const name=group.parent+'|'+group.title.trim().toLowerCase();
+    if(groupNames.has(name))failure('Группа с таким названием уже есть в этом разделе');
+    groupNames.add(name);
+    groupIds.add(group.id);
+  }
+  for(const photo of input.gallery.items || []){
+    const ids=photo.groupIds;
+    if(ids!==undefined && (!Array.isArray(ids) || ids.some(id=>!groupIds.has(id)) || new Set(ids).size!==ids.length))failure('Проверьте группы фотографии');
+  }
   if(input.gallery.limit!==undefined&&(!Number.isFinite(Number(input.gallery.limit))||Number(input.gallery.limit)<1||Number(input.gallery.limit)>100))failure('На главной можно показывать от 1 до 100 фотографий');
   if(input.customPages!==undefined){
     if(!Array.isArray(input.customPages)||input.customPages.length>100)failure('Пользовательские страницы должны быть списком до 100 элементов');

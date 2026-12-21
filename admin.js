@@ -178,7 +178,7 @@ function renderPrices(){
   }).join('');
   $('#price-search').value = '';
   $('#no-price-results').hidden = true;
-  $('#prices-list').innerHTML=grouped || '<div class="empty">Тарифов пока нет. Добавьте первый тариф.</div>';
+  $('#prices-list').innerHTML=grouped || '<div class="empty">Нет тарифов</div>';
 }
 function searchPrices(){
   const query = $('#price-search').value.toLowerCase().trim();
@@ -206,7 +206,7 @@ function renderProjects(){
   $('#project-search-holder').hidden=!state.projects.length;
   const query=$('#project-search').value.toLowerCase().trim();
   const projects=state.projects.filter(p=>[p.title,p.location,p.year,categoryLabels[p.category]].join(' ').toLowerCase().includes(query));
-  $('#projects-list').innerHTML = projects.length ? projects.map(p => `<article class="project-card${p.enabled===false?' project-is-hidden':''}"><div class="project-image"${p.image ? imageStyle(p.image) : ''}></div><div class="project-body"><span class="eyebrow">${esc(categoryLabels[p.category] || p.category || 'ПРОЕКТ')}</span>${p.enabled===false?'<span class="badge project-hidden-badge">Скрыт на сайте</span>':''}<h2>${esc(p.title)}</h2><p>${esc([p.location,p.year,p.area].filter(Boolean).join(' · ') || 'Данные не указаны')}</p><div class="project-actions"><button data-edit-project="${esc(p.id)}">Редактировать</button><button class="delete" data-delete-project="${esc(p.id)}">Удалить</button></div></div></article>`).join('') : state.projects.length ? '<div class="empty">Проекты не найдены</div>' : '<div class="empty">Добавьте первую работу или откройте галерею в редакторе сайта.</div>'; }
+  $('#projects-list').innerHTML = projects.length ? projects.map(p => `<article class="project-card${p.enabled===false?' project-is-hidden':''}"><div class="project-image"${p.image ? imageStyle(p.image) : ''}></div><div class="project-body"><span class="eyebrow">${esc(categoryLabels[p.category] || p.category || 'ПРОЕКТ')}</span>${p.enabled===false?'<span class="badge project-hidden-badge">Скрыт на сайте</span>':''}<h2>${esc(p.title)}</h2><p>${esc([p.location,p.year,p.area].filter(Boolean).join(' · ') || 'Данные не указаны')}</p><div class="project-actions"><button data-edit-project="${esc(p.id)}">Редактировать</button><button class="delete" data-delete-project="${esc(p.id)}">Удалить</button></div></div></article>`).join('') : state.projects.length ? '<div class="empty">Проекты не найдены</div>' : '<div class="empty">Нет проектов</div>'; }
 let projectPreviewUrl = '', projectImageBusy = false;
 function clearProjectPreviewUrl(){if(projectPreviewUrl){URL.revokeObjectURL(projectPreviewUrl);projectPreviewUrl='';}}
 function showProjectImage(value){
