@@ -23,6 +23,14 @@ async function connect() {
 }
 
 async function run() {
+  if(new URLSearchParams(location.search).get('preview')!=='live' || !window.frameElement?.readDraft){
+    await loadSite();
+  }
+  await loadScripts();
+  if(window.livePreview)window.frameElement.dispatchEvent(new Event('draft-ready'));
+}
+
+async function loadSite(){
   await connect();
   const response = await fetch(new URL('api/public', directory));
   if (!response.ok) throw Error((await response.json()).error);
@@ -36,6 +44,9 @@ async function run() {
     const {prepareLogin}=await import('./owner.js'+new URL(import.meta.url).search);
     prepareLogin();
   }
+}
+
+async function loadScripts(){
   for (const placeholder of document.querySelectorAll('script[data-demo-src]')) {
     await new Promise((resolve, reject) => {
       const script = document.createElement('script');

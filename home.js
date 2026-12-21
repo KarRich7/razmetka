@@ -160,7 +160,7 @@
     const filters = document.getElementById('gallery-filters');
     if (!filters || data.cms?.projects?.filtersEnabled === false) return;
     const all = photos;
-    const labels = {...data.cms?.categories, sport:'Спортплощадки',roads:'Проезды и переходы'};
+    const labels = {sport:'Спортплощадки', ...data.cms?.categories};
     const categories = [...new Set(all.map(item => item.category || 'other'))];
     if (categories.length < 2) return;
     const options = [['',data.cms?.labels?.allProjects || 'Все работы'], ...categories.map(key => [key, labels[key] || key])];
@@ -175,6 +175,10 @@
   function thumbnail(photo) {
     const image = new URL(photo.image, location.origin);
     const alt = escapeHTML(photo.title);
+    if (image.origin === location.origin && /\/gallery\/work-[a-z-]+\.webp$/.test(image.pathname)) {
+      const small = image.pathname.replace('.webp','-720.webp');
+      return `<img src="${small}" alt="${alt}" loading="lazy" decoding="async">`;
+    }
     if (image.origin !== location.origin || !stockPhotos.has(image.pathname)) {
       return `<img src="${escapeHTML(photo.image)}" alt="${alt}" loading="lazy" decoding="async">`;
     }
@@ -188,7 +192,7 @@
     grid.innerHTML = tiles.map((photo, index) => {
       const title = escapeHTML(photo.title);
       const label = escapeHTML(galleryConfig.openLabel || 'Открыть фото:');
-      return `<button type="button" class="gallery-tile" data-photo="${index}" aria-label="${label} ${title}">${thumbnail(photo)}<span class="gallery-tile-caption"><strong>${title}</strong>${window.siteIcon('expand')}</span></button>`;
+      return `<button type="button" class="gallery-tile" data-photo="${index}" data-slot="${photo.slot ?? ''}" aria-label="${label} ${title}">${thumbnail(photo)}<span class="gallery-tile-caption"><strong>${title}</strong>${window.siteIcon('expand')}</span></button>`;
     }).join('');
   }
   grid.addEventListener('click',e=>{const button=e.target.closest('[data-photo]');if(button)openPhoto(Number(button.dataset.photo));});
@@ -223,10 +227,10 @@
     const enabledProjects=(data.projects || []).filter(p=>p.enabled!==false);
     if(galleryConfig.enabled===false || (portfolio && (enabledProjects.length || galleryConfig.mode==='projects'))){section.hidden=true;return;}
     const projects=enabledProjects.map(p=>({...p,image:safeURL(p.image)})).filter(p=>p.image);
-    const items=(galleryConfig.items||[]).filter(p=>p.enabled!==false).map(p=>({...p,image:safeURL(p.image)})).filter(p=>p.image);
+    const items=(galleryConfig.items||[]).map((p,slot)=>({...p,slot,image:safeURL(p.image)})).filter(p=>p.enabled!==false).filter(p=>p.image);
     photos=galleryConfig.mode==='projects'?projects:galleryConfig.mode==='auto'&&projects.length?projects:items;
     if (portfolio) setupFilters(data);
-    else setupHero(photos);
+    else if(!window.livePreview) setupHero(photos);
     section.hidden=!photos.length;
     render();
     if(dialog.open&&photos.length)showPhoto(0);else if(dialog.open)dialog.close();

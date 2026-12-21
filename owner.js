@@ -1,4 +1,4 @@
-import {adminRoute,branch,repo,decode,decodeFile,hydrate,imageTypes,json,raw,snapshot} from './shared.js?v=3342bc4cc5bc';
+import {adminRoute,branch,repo,decode,decodeFile,hydrate,imageTypes,json,raw,snapshot} from './shared.js?v=e39a98a3d10f';
 import {failure} from './demo-validation.js';
 
 const directory=new URL('.',import.meta.url);
@@ -74,45 +74,27 @@ export function prepareLogin(){
   form.querySelector('label').textContent='Ключ GitHub';
   password.autocomplete='off';
   submit.firstChild.textContent='Войти как владелец ';
-  form.insertAdjacentHTML('beforeend','<a class="owner-help" href="https://github.com/settings/personal-access-tokens/new?name=Razmetka59&amp;target_name=KarRich7&amp;contents=write" target="_blank" rel="noopener noreferrer">Создать ключ · только razmetka</a><button type="button" class="button secondary" id="try-editor">Попробовать без публикации</button>');
   let owner=null;
-  window.localOnly=true;
-  const mode=document.createElement('small');
-  mode.className='owner-mode';
-  mode.textContent='Только в этом браузере';
-  document.querySelector('.sidebar-bottom').prepend(mode);
-  document.querySelector('#cms-save').textContent='Сохранить у меня';
-  const local=form.querySelector('#try-editor');
-  local.onclick=()=>{password.value='';password.required=false;form.requestSubmit();password.required=true;};
+  document.querySelector('#cms-save').textContent='Опубликовать';
   window.adminFetch=async(url,options={})=>{
     const route=new URL(url,location.href).pathname.slice(directory.pathname.length+'api/admin/'.length);
     const method=options.method || 'GET';
     const data=options.body?JSON.parse(options.body):{};
     try{
       if(route==='login'){
-        local.disabled=true;
         password.value='';
-        owner=data.password?await connectOwner(data.password):null;
-        window.localOnly=!owner;
-        mode.textContent=owner?'Владелец · для всех':'Только в этом браузере';
-        document.querySelector('#cms-save').textContent=owner?'Опубликовать':'Сохранить у меня';
-        if(owner){
-          await fetch(new URL('api/admin/logout',directory),{method:'POST',body:'{}'});
-          return json({ok:true,role:'admin'});
-        }
-        return fetch(url,{...options,body:'{}'});
+        owner=await connectOwner(data.password);
+        return json({ok:true,role:'admin'});
       }
       if(route==='logout'){
-        owner=null;window.localOnly=true;
-        const res=await fetch(url,{...options,body:'{}'});
-        if(res.ok)location.reload();
-        return res;
+        owner=null;
+        location.reload();
+        return json({ok:true});
       }
-      if(!owner)return fetch(url,options);
+      if(!owner)return json({error:'Войдите как владелец.'},401);
       if(route==='me')return json({authenticated:true,role:'admin'});
       if(route==='leads')return json({leads:[]});
       return await owner(route,method,data);
     }catch(error){return json({error:error.status?error.message:'Нет связи с GitHub. Повторите попытку.'},error.status || 503);}
-    finally{if(route==='login')local.disabled=false;}
   };
 }

@@ -23,6 +23,8 @@
 .gallery-mosaic:has(.gallery-tile:nth-child(2):last-child) .gallery-tile { grid-row: span 2; }
 .gallery-tile { position: relative; display: block; min-height: 0; overflow: hidden; background: #23272d; border-radius: var(--panel-radius); color: white; text-align: left; }
 .work-photos .gallery-tile { aspect-ratio: 1.22; width: 100%; }
+.gallery-tile img:is([src*="work-pine-crossing"],[src*="work-accessible-bays"]) { object-position: center 70%; }
+.gallery-tile img:is([src*="work-garage-numbers"],[src*="work-sunset-bays"],[src*="work-play-path"]) { filter: brightness(1.12) contrast(1.06); }
 .gallery-tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg,#080b12ba,transparent 52%); pointer-events: none; }
 .gallery-tile-caption {
   position: absolute; inset: auto clamp(16px,2vw,28px) clamp(18px,2vw,26px); display: flex;
