@@ -57,14 +57,14 @@
     const inputs = [...contacts.querySelectorAll('input:not(:disabled)')];
     contacts.classList.toggle('single-contact', inputs.length === 1);
     const checks = {
-      name: input => input.required && !input.value.trim() ? 'Укажите, как к вам обращаться.' : '',
+      name: input => input.required && !input.value.trim() ? 'Введите имя.' : '',
       phone: input => {
         if (!input.required && !input.value.trim()) return '';
         const number = input.value.trim().replace(/[\s().\-–—]/g,'');
         return /^\+?\d{7,15}$/.test(number) && (!/^\+7/.test(number) || number.length === 12)
-          ? '' : 'Проверьте номер. Например, +7 900 123-45-67.';
+          ? '' : 'Проверьте номер телефона.';
       },
-      email: input => input.validity.typeMismatch ? 'Укажите адрес в формате name@example.ru.' : ''
+      email: input => input.validity.typeMismatch ? 'Проверьте адрес почты.' : ''
     };
     const validators = [];
     for (const input of inputs) {
@@ -124,10 +124,6 @@
         reset?.();
         form.classList.add('is-sent');
         display((config.successMessage || 'Заявка №{id} принята.').replaceAll('{id}',String(result.id).slice(0,8)), 'is-confirmed');
-        const follow = document.createElement('p');
-        follow.textContent = data.demo
-          ? 'Её можно открыть в демо-админке.'
-          : body.phone ? 'Перезвоним по указанному номеру.' : 'Свяжемся с вами по указанным контактам.';
         const again = document.createElement('button');
         again.type = 'button';
         again.className = 'simple-link';
@@ -138,7 +134,7 @@
           submit.disabled = false;
           inputs[0]?.focus();
         });
-        status.append(follow, again);
+        status.append(again);
         status.tabIndex = -1;
         status.focus();
       } catch (error) {

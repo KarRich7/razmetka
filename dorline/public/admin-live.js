@@ -1,11 +1,10 @@
 // The preview reads only public fields and the unsaved CMS model, never the admin session.
-window.createLiveEditor = function({pageLinks,pageNames,draft,select}){
+window.createLiveEditor = function({pageLinks,pageNames,draft,select,openGroup}){
   const frame=document.querySelector('#cms-live-frame');
   const panel=document.querySelector('#view-cms');
   const picker=document.querySelector('#live-page');
   const screen=frame.parentElement;
   const hint=document.querySelector('#live-hint');
-  const help=hint.textContent;
   let width=matchMedia('(max-width:840px)').matches?390:1280, current='home', previousTab, href, pending, selected, reloadTimer, stale=true;
   const targets={elements:'home',gallery:'projects',categories:'projects',projects:'projects',services:'services',faq:'service',articles:'articles',calculator:'calculator',forms:'contacts'};
   const elements=new Map();
@@ -112,9 +111,35 @@ window.createLiveEditor = function({pageLinks,pageNames,draft,select}){
     if(rect.top<90 || rect.bottom>preview.innerHeight-30)
       preview.scrollBy({top:rect.top+rect.height/2-preview.innerHeight/2,behavior:'instant'});
   }
+  let revealGroup;
+  function addGroupControls(doc){
+    const filters=doc.querySelector('#gallery-filters');
+    if(!filters)return;
+    const add=doc.createElement('button');
+    add.type='button';
+    add.textContent='＋ Создать группу';
+    add.style.cssText='border:1px dashed #aa8300;background:#fff3bf;color:#191918';
+    add.onclick=e=>{e.stopPropagation();openGroup();};
+    filters.append(add);
+    filters.hidden=false;
+    const group=revealGroup;
+    revealGroup=null;
+    if(!group)return;
+    const activate=value=>[...doc.querySelectorAll('button[data-category]')].find(b=>b.dataset.category===value)?.click();
+    if(group.parent)activate(group.parent);
+    if(!group.album)activate('group:'+group.id);
+    else {
+      const tile=[...doc.querySelectorAll('[data-album]')].find(el=>el.dataset.album===group.id);
+      if(tile){
+        tile.setAttribute('data-live-active','');
+        const rect=tile.getBoundingClientRect();
+        frame.contentWindow.scrollBy(0,rect.top-120);
+      }
+    }
+  }
   function attach(doc,top){
     index(doc);
-    hint.textContent=help;
+    hint.textContent='';
     const style=doc.createElement('style');
     style.textContent='[data-live-edit],:has(>cms-copy[data-live-edit]){cursor:pointer!important} [data-live-active],[data-live-edit]:hover,:has(>cms-copy[data-live-edit]):hover{outline:3px solid #ffbd00!important;outline-offset:3px} [data-live-active]{box-shadow:0 0 0 3px #fff9} html{scroll-behavior:auto!important}';
     doc.head.append(style);
@@ -133,8 +158,11 @@ window.createLiveEditor = function({pageLinks,pageNames,draft,select}){
     },true);
     doc.addEventListener('auxclick',e=>e.preventDefault(),true);
     doc.addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation();},true);
-    doc.querySelector('#gallery-filters')?.addEventListener('click',()=>index(doc));
-    frame.contentWindow.scrollTo(0,top);
+    doc.querySelector('#work-photos')?.addEventListener('click',event=>{
+      if(event.target.closest('button[data-category]'))index(doc);
+    });
+    frame.contentWindow.scrollTo(0,revealGroup?0:top);
+    addGroupControls(doc);
     if(selected)highlight(selected);
   }
 
@@ -248,5 +276,10 @@ window.createLiveEditor = function({pageLinks,pageNames,draft,select}){
     clearTimeout(reloadTimer);
     reloadTimer=setTimeout(()=>navigate(href,true),180);
   }
-  return {show,update,invalidate(){stale=true;},target:()=>current,href:()=>href};
+  function showGroup(group){
+    revealGroup=group;
+    picker.value=current='projects';
+    navigate(new URL(pageLinks.projects,location.origin).href,true);
+  }
+  return {show,update,showGroup,invalidate(){stale=true;},target:()=>current,href:()=>href};
 };

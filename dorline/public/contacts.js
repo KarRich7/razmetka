@@ -134,7 +134,7 @@
     fileInput.accept = formConfig.allowedTypes.join(',');
     upload.hidden = callback || Number(formConfig.maxFiles) === 0 || !formConfig.allowedTypes.length;
     const hint = upload.querySelector('small');
-    if (hint) hint.textContent = 'По желанию · ' + fileTypes(formConfig.allowedTypes) + ' · ' + say('filesHint','До {maxFiles} файлов по {maxFileMB} МБ');
+    if (hint) hint.textContent = fileTypes(formConfig.allowedTypes) + ' · ' + say('filesHint','До {maxFiles} файлов по {maxFileMB} МБ');
     $('#lead-service').innerHTML = `<option>${escapeHTML(say('generalServiceLabel','Общая консультация'))}</option>` + data.services.map(service => `<option>${escapeHTML(service.title)}</option>`).join('');
     serviceSelect.append(otherOption);
     const objectServices = {'Парковка':'parking','Подземный паркинг':'underground','Закрытый паркинг':'underground','Склад':'warehouse','Территория предприятия':'territory','Проезды':'road'};

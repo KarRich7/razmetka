@@ -1,6 +1,6 @@
 (() => {
   const escapeHTML = window.escapeSiteHTML;
-  let photos = [], selected = 0, galleryConfig={limit:3};
+  let photos = [], viewer = [], tiles = [], selected = 0, galleryConfig={limit:3};
   const grid = document.getElementById('gallery-grid');
   const portfolio = document.getElementById('work-photos');
   const section = portfolio || document.querySelector('.home-gallery');
@@ -48,9 +48,9 @@
   fullImage.addEventListener('error', finishLoading);
 
   function showPhoto(index, direction = 0) {
-    if (!photos.length) return;
-    selected = (index + photos.length) % photos.length;
-    const photo = photos[selected];
+    if (!viewer.length) return;
+    selected = (index + viewer.length) % viewer.length;
+    const photo = viewer[selected];
     fullImage.alt = photo.title;
     if (fullImage.getAttribute('src') !== photo.image) {
       photoAnimation?.cancel();
@@ -62,22 +62,23 @@
     photoTitle.textContent = photo.title;
     photoCaption.textContent = photo.description || '';
     photoCaption.hidden = !photo.description;
-    photoCount.textContent = `${selected + 1} / ${photos.length}`;
+    photoCount.textContent = `${selected + 1} / ${viewer.length}`;
     const source = safeURL(photo.source);
     credit.hidden = !source;
     credit.textContent = photo.credit || '';
     if (source) credit.href = source;
     else credit.removeAttribute('href');
-    previous.hidden = photos.length < 2;
-    next.hidden = photos.length < 2;
+    previous.hidden = viewer.length < 2;
+    next.hidden = viewer.length < 2;
   }
 
   function movePhoto(step) {
-    if (photos.length > 1) showPhoto(selected + step, step);
+    if (viewer.length > 1) showPhoto(selected + step, step);
   }
 
-  function openPhoto(index) {
-    if (!photos.length) return;
+  function openPhoto(index, list=photos) {
+    viewer=list;
+    if (!viewer.length) return;
     showPhoto(index);
     if (!dialog.open) dialog.showModal();
   }
@@ -158,18 +159,60 @@
 
   function setupFilters(data) {
     const filters = document.getElementById('gallery-filters');
-    if (!filters || data.cms?.projects?.filtersEnabled === false) return;
     const all = photos;
+    const groups = (galleryConfig.groups || []).map(group=>({
+      ...group, members:all.filter(item=>item.groupIds?.includes(group.id))
+    })).filter(group=>group.members.length);
     const labels = {sport:'Спортплощадки', ...data.cms?.categories};
-    const categories = [...new Set(all.map(item => item.category || 'other'))];
-    if (categories.length < 2) return;
-    const options = [['',data.cms?.labels?.allProjects || 'Все работы'], ...categories.map(key => [key, labels[key] || key])];
-    window.renderFilters(filters, options, category => {
-      photos = category ? all.filter(item => (item.category || 'other') === category) : all;
+    const categories = new Set(all.map(item=>item.category || 'other'));
+    for(const group of groups)if(group.parent)categories.add(group.parent);
+    const controls = data.cms?.projects?.filtersEnabled!==false;
+    const sub = document.createElement('div');
+    sub.className='filter-row gallery-subgroups';
+    sub.hidden=true;
+    sub.setAttribute('aria-label','Подгруппы фотографий');
+    filters.after(sub);
+
+    function display(list,albums){
+      photos=list;
+      tiles=[];
+      const shown=new Set();
+      for(const photo of list){
+        const matches=albums.filter(group=>group.members.includes(photo));
+        if(!matches.length)tiles.push(photo);
+        for(const group of matches){
+          if(shown.has(group.id))continue;
+          shown.add(group.id);
+          tiles.push({image:group.members[0].image,title:group.title,album:group});
+        }
+      }
       render();
       grid.classList.remove('filter-enter');
-      requestAnimationFrame(() => grid.classList.add('filter-enter'));
-    });
+      requestAnimationFrame(()=>grid.classList.add('filter-enter'));
+    }
+    const option=group=>['group:'+group.id,group.title];
+    function choose(category){
+      sub.hidden=true;
+      sub.replaceChildren();
+      const direct=groups.find(group=>'group:'+group.id===category);
+      if(direct){display(direct.members,[]);return;}
+      const children=groups.filter(group=>group.parent===category);
+      const subset=category ? all.filter(item=>(item.category || 'other')===category || children.some(g=>g.members.includes(item))) : all;
+      const albums=(category?children:groups).filter(group=>group.album);
+      const nested=children.filter(group=>!group.album);
+      if(category && nested.length){
+        window.renderFilters(sub,[['','Все фото'],...nested.map(option)],value=>{
+          const group=nested.find(g=>'group:'+g.id===value);
+          display(group?group.members:subset,group?[]:albums);
+        });
+      }
+      display(subset,albums);
+    }
+    const options=[['',data.cms?.labels?.allProjects || 'Все работы'],
+      ...Array.from(categories,id=>[id,labels[id] || id]),
+      ...groups.filter(g=>!g.album && !g.parent).map(option)];
+    if(controls)window.renderFilters(filters,options,choose);
+    choose('');
   }
 
   function thumbnail(photo) {
@@ -188,14 +231,24 @@
   }
 
   function render() {
-    const tiles = portfolio ? photos : photos.slice(0, galleryConfig.limit || 3);
+    if(!portfolio)tiles=photos.slice(0, galleryConfig.limit || 3);
     grid.innerHTML = tiles.map((photo, index) => {
       const title = escapeHTML(photo.title);
+      if(photo.album){
+        const count=photo.album.members.length+' фото';
+        return `<button type="button" class="gallery-tile" data-photo="${index}" data-album="${escapeHTML(photo.album.id)}" aria-label="Открыть альбом «${title}», ${count}">${thumbnail(photo)}<span class="album-count"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="3" width="14" height="14" rx="2"/><path d="M3 7v12a2 2 0 0 0 2 2h12M7 14l5-5 4 4 2-2 3 3"/></svg>${count}</span><span class="gallery-tile-caption"><strong>${title}</strong>${window.siteIcon('expand')}</span></button>`;
+      }
       const label = escapeHTML(galleryConfig.openLabel || 'Открыть фото:');
       return `<button type="button" class="gallery-tile" data-photo="${index}" data-slot="${photo.slot ?? ''}" aria-label="${label} ${title}">${thumbnail(photo)}<span class="gallery-tile-caption"><strong>${title}</strong>${window.siteIcon('expand')}</span></button>`;
     }).join('');
   }
-  grid.addEventListener('click',e=>{const button=e.target.closest('[data-photo]');if(button)openPhoto(Number(button.dataset.photo));});
+  grid.addEventListener('click',e=>{
+    const button=e.target.closest('[data-photo]');
+    if(!button)return;
+    const tile=tiles[Number(button.dataset.photo)];
+    if(tile.album)openPhoto(0,tile.album.members);
+    else openPhoto(photos.indexOf(tile));
+  });
   galleryOpen?.addEventListener('click',()=>openPhoto(0));
   dialog.querySelector('.gallery-close').addEventListener('click',()=>dialog.close());
   previous.addEventListener('click', () => movePhoto(-1));
@@ -206,7 +259,7 @@
   }, { passive: true });
   fullImage.addEventListener('touchcancel', () => { swipeStart = null; });
   fullImage.addEventListener('touchend', event => {
-    if (swipeStart && event.touches.length === 0 && photos.length > 1) {
+    if (swipeStart && event.touches.length === 0 && viewer.length > 1) {
       const end = event.changedTouches[0];
       const horizontal = end.clientX - swipeStart.clientX;
       const vertical = end.clientY - swipeStart.clientY;
@@ -225,14 +278,17 @@
   window.siteData.then(data=>{
     galleryConfig=data.cms?.gallery||galleryConfig;
     const enabledProjects=(data.projects || []).filter(p=>p.enabled!==false);
-    if(galleryConfig.enabled===false || (portfolio && (enabledProjects.length || galleryConfig.mode==='projects'))){section.hidden=true;return;}
+    if(galleryConfig.enabled===false || (portfolio && ((enabledProjects.length && !galleryConfig.groups?.length) || galleryConfig.mode==='projects'))){section.hidden=true;return;}
     const projects=enabledProjects.map(p=>({...p,image:safeURL(p.image)})).filter(p=>p.image);
     const items=(galleryConfig.items||[]).map((p,slot)=>({...p,slot,image:safeURL(p.image)})).filter(p=>p.enabled!==false).filter(p=>p.image);
     photos=galleryConfig.mode==='projects'?projects:galleryConfig.mode==='auto'&&projects.length?projects:items;
-    if (portfolio) setupFilters(data);
-    else if(!window.livePreview) setupHero(photos);
+    if(portfolio && galleryConfig.groups?.length)photos=items;
     section.hidden=!photos.length;
-    render();
+    if (portfolio) setupFilters(data);
+    else {
+      if(!window.livePreview)setupHero(photos);
+      render();
+    }
     if(dialog.open&&photos.length)showPhoto(0);else if(dialog.open)dialog.close();
     const labels=data.cms?.labels||{};
     const update=(selector,text)=>{const el=document.querySelector(selector);(el.querySelector('cms-copy')||el).textContent=text;};

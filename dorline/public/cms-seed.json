@@ -2502,7 +2502,7 @@
         },
         {
           "id": "home-e143",
-          "label": "section: От чего зависит цена\n      На небольших объектах действует минимальная сумма заказа.\n      Пример для 30 мест ",
+          "label": "section: От чего зависит цена\n      На небольших объектах действует минимальная сумма заказа.\n      Рассчитать стоимость ",
           "tag": "section",
           "attrs": {},
           "originalAttrs": {},
@@ -2527,7 +2527,7 @@
         },
         {
           "id": "home-e144",
-          "label": "div: От чего зависит цена\n      На небольших объектах действует минимальная сумма заказа.\n      Пример для 30 мест",
+          "label": "div: От чего зависит цена\n      На небольших объектах действует минимальная сумма заказа.\n      Рассчитать стоимость",
           "tag": "div",
           "attrs": {},
           "originalAttrs": {},
@@ -2654,13 +2654,13 @@
         },
         {
           "id": "home-e149",
-          "label": "a: Пример для 30 мест",
+          "label": "a: Рассчитать стоимость",
           "tag": "a",
           "attrs": {
-            "href": "/calculator.html?example=parking#calc-result"
+            "href": "/calculator.html"
           },
           "originalAttrs": {
-            "href": "/calculator.html?example=parking#calc-result"
+            "href": "/calculator.html"
           },
           "visible": true,
           "order": null,
@@ -2683,7 +2683,7 @@
         },
         {
           "id": "home-e150",
-          "label": "cms-copy: Пример для 30 мест",
+          "label": "cms-copy: Рассчитать стоимость",
           "tag": "cms-copy",
           "attrs": {},
           "visible": true,
@@ -2704,8 +2704,8 @@
             "gap": "",
             "gridTemplateColumns": ""
           },
-          "text": "Пример для 30 мест ",
-          "original": "Пример для 30 мест "
+          "text": "Рассчитать стоимость ",
+          "original": "Рассчитать стоимость "
         },
         {
           "id": "home-e151",
@@ -4160,7 +4160,7 @@
         },
         {
           "id": "home-e179",
-          "label": "form: Обсудить разметку\n      Перезвоним и поможем оценить объём работ.\n      \n        Ваше имя\n        Телефон\n    ",
+          "label": "form: Обсудить разметку\n      \n      \n        Ваше имя\n        Телефон\n    ",
           "tag": "form",
           "attrs": {},
           "originalAttrs": {},
@@ -4236,7 +4236,7 @@
         },
         {
           "id": "home-e182",
-          "label": "p: Перезвоним и поможем оценить объём работ.",
+          "label": "p: ",
           "tag": "p",
           "attrs": {},
           "originalAttrs": {},
@@ -4261,10 +4261,10 @@
         },
         {
           "id": "home-e183",
-          "label": "Перезвоним и поможем оценить объём работ.",
+          "label": "Описание",
           "tag": "cms-copy",
-          "text": "Перезвоним, чтобы обсудить задачу.",
-          "original": "Перезвоним, чтобы обсудить задачу.",
+          "text": "",
+          "original": "",
           "attrs": {},
           "visible": true,
           "order": null,
@@ -4368,13 +4368,13 @@
           "attrs": {
             "autocomplete": "name",
             "maxlength": "120",
-            "placeholder": "Как к вам обращаться",
+            "placeholder": "",
             "required": true
           },
           "originalAttrs": {
             "autocomplete": "name",
             "maxlength": "120",
-            "placeholder": "Как к вам обращаться",
+            "placeholder": "",
             "required": true
           },
           "visible": true,
@@ -4454,13 +4454,13 @@
           "attrs": {
             "autocomplete": "tel",
             "maxlength": "40",
-            "placeholder": "+7 (___) ___-__-__",
+            "placeholder": "",
             "required": true
           },
           "originalAttrs": {
             "autocomplete": "tel",
             "maxlength": "40",
-            "placeholder": "+7 (___) ___-__-__",
+            "placeholder": "",
             "required": true
           },
           "visible": true,
@@ -5062,7 +5062,7 @@
         },
         {
           "id": "services-e12",
-          "label": "section: Загружаем услуги…\n      Не знаете, с чего начать?Пришлите фото. Подскажем, что можно сделать.Отправить фото",
+          "label": "section: Загружаем услуги…\n      Расчёт по фотоОтправить фото",
           "tag": "section",
           "attrs": {
             "aria-label": "Все услуги"
@@ -5167,7 +5167,7 @@
         },
         {
           "id": "services-e16",
-          "label": "div: Не знаете, с чего начать?Пришлите фото. Подскажем, что можно сделать.Отправить фото",
+          "label": "div: Расчёт по фотоОтправить фото",
           "tag": "div",
           "attrs": {},
           "originalAttrs": {},
@@ -5192,7 +5192,7 @@
         },
         {
           "id": "services-e17",
-          "label": "h2: Не знаете, с чего начать?",
+          "label": "h2: Расчёт по фото",
           "tag": "h2",
           "attrs": {},
           "originalAttrs": {},
@@ -5217,7 +5217,7 @@
         },
         {
           "id": "services-e18",
-          "label": "cms-copy: Не знаете, с чего начать?",
+          "label": "cms-copy: Расчёт по фото",
           "tag": "cms-copy",
           "attrs": {},
           "visible": true,
@@ -5238,12 +5238,12 @@
             "gap": "",
             "gridTemplateColumns": ""
           },
-          "text": "Не знаете, с чего начать?",
-          "original": "Не знаете, с чего начать?"
+          "text": "Расчёт по фото",
+          "original": "Расчёт по фото"
         },
         {
           "id": "services-e19",
-          "label": "p: Пришлите фото. Подскажем, что можно сделать.",
+          "label": "p: ",
           "tag": "p",
           "attrs": {},
           "originalAttrs": {},
@@ -5268,7 +5268,7 @@
         },
         {
           "id": "services-e20",
-          "label": "cms-copy: Пришлите фото. Подскажем, что можно сделать.",
+          "label": "Описание",
           "tag": "cms-copy",
           "attrs": {},
           "visible": true,
@@ -5289,8 +5289,8 @@
             "gap": "",
             "gridTemplateColumns": ""
           },
-          "text": "Пришлите фото. Подскажем, что можно сделать.",
-          "original": "Пришлите фото. Подскажем, что можно сделать."
+          "text": "",
+          "original": ""
         },
         {
           "id": "services-e21",
@@ -5914,7 +5914,7 @@
       "elements": [
         {
           "id": "calculator-e1",
-          "label": "body: Перейти к содержимомуСтоимость работКалькулятор разметкиДля оценки укажите число мест, длину линий или площадь",
+          "label": "body: Перейти к содержимомуСтоимость работКалькулятор разметки",
           "tag": "body",
           "attrs": {},
           "originalAttrs": {},
@@ -5994,7 +5994,7 @@
         },
         {
           "id": "calculator-e4",
-          "label": "main: Стоимость работКалькулятор разметкиДля оценки укажите число мест, длину линий или площадь.ОбъектПарковкаЗакрыт",
+          "label": "main: Стоимость работКалькулятор разметкиОбъектПарковкаЗакрыт",
           "tag": "main",
           "attrs": {},
           "originalAttrs": {},
@@ -6019,7 +6019,7 @@
         },
         {
           "id": "calculator-e5",
-          "label": "div: Стоимость работКалькулятор разметкиДля оценки укажите число мест, длину линий или площадь.ОбъектПарковкаЗакрыт",
+          "label": "div: Стоимость работКалькулятор разметкиОбъектПарковкаЗакрыт",
           "tag": "div",
           "attrs": {},
           "originalAttrs": {},
@@ -6044,7 +6044,7 @@
         },
         {
           "id": "calculator-e6",
-          "label": "header: Стоимость работКалькулятор разметкиДля оценки укажите число мест, длину линий или площадь.",
+          "label": "header: Стоимость работКалькулятор разметки",
           "tag": "header",
           "attrs": {},
           "originalAttrs": {},
@@ -6171,7 +6171,7 @@
         },
         {
           "id": "calculator-e11",
-          "label": "p: Для оценки укажите число мест, длину линий или площадь.",
+          "label": "p: ",
           "tag": "p",
           "attrs": {},
           "originalAttrs": {},
@@ -6196,7 +6196,7 @@
         },
         {
           "id": "calculator-e12",
-          "label": "cms-copy: Для оценки укажите число мест, длину линий или площадь.",
+          "label": "Описание",
           "tag": "cms-copy",
           "attrs": {},
           "visible": true,
@@ -6217,12 +6217,12 @@
             "gap": "",
             "gridTemplateColumns": ""
           },
-          "text": "Для оценки укажите число мест, длину линий или площадь.",
-          "original": "Для оценки укажите число мест, длину линий или площадь."
+          "text": "",
+          "original": ""
         },
         {
           "id": "calculator-e13",
-          "label": "div: ОбъектПарковкаЗакрытый паркингСкладТерритория предприятияПроездыДругое\n      Какой объект?\n      Заказать звон",
+          "label": "div: ОбъектПарковкаЗакрытый паркингСкладТерритория предприятияПроездыДругое\n      Название объекта\n      Заказать звон",
           "tag": "div",
           "attrs": {},
           "originalAttrs": {},
@@ -6247,7 +6247,7 @@
         },
         {
           "id": "calculator-e25",
-          "label": "div: ОбъектПарковкаЗакрытый паркингСкладТерритория предприятияПроездыДругое\n      Какой объект?\n      Заказать звон",
+          "label": "div: ОбъектПарковкаЗакрытый паркингСкладТерритория предприятияПроездыДругое\n      Название объекта\n      Заказать звон",
           "tag": "div",
           "attrs": {},
           "originalAttrs": {},
@@ -6272,7 +6272,7 @@
         },
         {
           "id": "calculator-e26",
-          "label": "form: ОбъектПарковкаЗакрытый паркингСкладТерритория предприятияПроездыДругое\n      Какой объект?\n      Заказать звон",
+          "label": "form: ОбъектПарковкаЗакрытый паркингСкладТерритория предприятияПроездыДругое\n      Название объекта\n      Заказать звон",
           "tag": "form",
           "attrs": {},
           "originalAttrs": {},
@@ -6297,7 +6297,7 @@
         },
         {
           "id": "calculator-e27",
-          "label": "div: ОбъектПарковкаЗакрытый паркингСкладТерритория предприятияПроездыДругое\n      Какой объект?\n      Заказать звон",
+          "label": "div: ОбъектПарковкаЗакрытый паркингСкладТерритория предприятияПроездыДругое\n      Название объекта\n      Заказать звон",
           "tag": "div",
           "attrs": {},
           "originalAttrs": {},
@@ -6560,7 +6560,7 @@
         },
         {
           "id": "calculator-e95",
-          "label": "div: Какой объект?\n      Заказать звонок",
+          "label": "div: Название объекта\n      Заказать звонок",
           "tag": "div",
           "attrs": {},
           "originalAttrs": {},
@@ -6585,7 +6585,7 @@
         },
         {
           "id": "calculator-e96",
-          "label": "label: Какой объект?",
+          "label": "label: Название объекта",
           "tag": "label",
           "attrs": {},
           "originalAttrs": {},
@@ -6610,7 +6610,7 @@
         },
         {
           "id": "calculator-e97",
-          "label": "cms-copy: Какой объект?",
+          "label": "cms-copy: Название объекта",
           "tag": "cms-copy",
           "attrs": {},
           "visible": true,
@@ -6631,8 +6631,8 @@
             "gap": "",
             "gridTemplateColumns": ""
           },
-          "text": "Какой объект?",
-          "original": "Какой объект?"
+          "text": "Название объекта",
+          "original": "Название объекта"
         },
         {
           "id": "calculator-e98",
@@ -6640,11 +6640,11 @@
           "tag": "input",
           "attrs": {
             "maxlength": "150",
-            "placeholder": "Например, школьный двор"
+            "placeholder": ""
           },
           "originalAttrs": {
             "maxlength": "150",
-            "placeholder": "Например, школьный двор"
+            "placeholder": ""
           },
           "visible": true,
           "order": null,
@@ -6747,7 +6747,7 @@
         },
         {
           "id": "calculator-e40",
-          "label": "label: Как посчитать?Количество машиноместДлина линий, мПлощадь нанесения, м²",
+          "label": "label: Единица расчётаКоличество машиноместДлина линий, мПлощадь нанесения, м²",
           "tag": "label",
           "attrs": {},
           "originalAttrs": {},
@@ -6772,7 +6772,7 @@
         },
         {
           "id": "calculator-e41",
-          "label": "cms-copy: Как посчитать?",
+          "label": "cms-copy: Единица расчёта",
           "tag": "cms-copy",
           "attrs": {},
           "visible": true,
@@ -6793,8 +6793,8 @@
             "gap": "",
             "gridTemplateColumns": ""
           },
-          "text": "Как посчитать?",
-          "original": "Как посчитать?"
+          "text": "Единица расчёта",
+          "original": "Единица расчёта"
         },
         {
           "id": "calculator-e42",
@@ -6986,14 +6986,14 @@
             "min": "1",
             "max": "1000000",
             "step": "1",
-            "placeholder": "Например, 50",
+            "placeholder": "",
             "required": true
           },
           "originalAttrs": {
             "min": "1",
             "max": "1000000",
             "step": "1",
-            "placeholder": "Например, 50",
+            "placeholder": "",
             "required": true
           },
           "visible": true,
@@ -7538,7 +7538,7 @@
         },
         {
           "id": "calculator-e109",
-          "label": "div: Укажите объём— ₽\n  Состав расчёта\n  \n  Подготовку и график уточним по объекту.\nРасчёт по демонстрационным тари",
+          "label": "div: Стоимость— ₽\n  Состав расчёта\n  \n  Подготовку и график уточним по объекту.\nРасчёт по демонстрационным тари",
           "tag": "div",
           "attrs": {},
           "originalAttrs": {},
@@ -7563,7 +7563,7 @@
         },
         {
           "id": "calculator-e68",
-          "label": "div: Укажите объём— ₽",
+          "label": "div: Стоимость— ₽",
           "tag": "div",
           "attrs": {},
           "originalAttrs": {},
@@ -7588,7 +7588,7 @@
         },
         {
           "id": "calculator-e69",
-          "label": "span: Укажите объём",
+          "label": "span: Стоимость",
           "tag": "span",
           "attrs": {},
           "originalAttrs": {},
@@ -7613,7 +7613,7 @@
         },
         {
           "id": "calculator-e70",
-          "label": "cms-copy: Укажите объём",
+          "label": "cms-copy: Стоимость",
           "tag": "cms-copy",
           "attrs": {},
           "visible": true,
@@ -7634,8 +7634,8 @@
             "gap": "",
             "gridTemplateColumns": ""
           },
-          "text": "Укажите объём",
-          "original": "Укажите объём"
+          "text": "Стоимость",
+          "original": "Стоимость"
         },
         {
           "id": "calculator-e71",
@@ -8228,7 +8228,7 @@
         },
         {
           "id": "calculator-e14",
-          "label": "aside: Не знаете объём?Поможем оценить объём по фото, плану или телефону.Отправить фото или план Заказать звонок",
+          "label": "aside: Расчёт по фотоОтправить фото или план Заказать звонок",
           "tag": "aside",
           "attrs": {},
           "originalAttrs": {},
@@ -8253,7 +8253,7 @@
         },
         {
           "id": "calculator-e15",
-          "label": "h2: Не знаете объём?",
+          "label": "h2: Расчёт по фото",
           "tag": "h2",
           "attrs": {},
           "originalAttrs": {},
@@ -8278,7 +8278,7 @@
         },
         {
           "id": "calculator-e16",
-          "label": "cms-copy: Не знаете объём?",
+          "label": "cms-copy: Расчёт по фото",
           "tag": "cms-copy",
           "attrs": {},
           "visible": true,
@@ -8299,12 +8299,12 @@
             "gap": "",
             "gridTemplateColumns": ""
           },
-          "text": "Не знаете объём?",
-          "original": "Не знаете объём?"
+          "text": "Расчёт по фото",
+          "original": "Расчёт по фото"
         },
         {
           "id": "calculator-e17",
-          "label": "p: Поможем оценить объём по фото, плану или телефону.",
+          "label": "p: ",
           "tag": "p",
           "attrs": {},
           "originalAttrs": {},
@@ -8329,7 +8329,7 @@
         },
         {
           "id": "calculator-e18",
-          "label": "cms-copy: Поможем оценить объём по фото, плану или телефону.",
+          "label": "Описание",
           "tag": "cms-copy",
           "attrs": {},
           "visible": true,
@@ -8350,8 +8350,8 @@
             "gap": "",
             "gridTemplateColumns": ""
           },
-          "text": "Поможем оценить объём по фото, плану или телефону.",
-          "original": "Поможем оценить объём по фото, плану или телефону."
+          "text": "",
+          "original": ""
         },
         {
           "id": "calculator-e104",
@@ -8906,7 +8906,7 @@
         },
         {
           "id": "contacts-e13",
-          "label": "div: Как с вами связаться?\n          \n            Ваше имя\n            Телефон\n            Email необязательно\n    ",
+          "label": "div: Контактные данные\n          \n            Ваше имя\n            Телефон\n            Email необязательно\n    ",
           "tag": "div",
           "attrs": {},
           "originalAttrs": {},
@@ -8931,7 +8931,7 @@
         },
         {
           "id": "contacts-e28",
-          "label": "form: Как с вами связаться?\n          \n            Ваше имя\n            Телефон\n            Email необязательно\n    ",
+          "label": "form: Контактные данные\n          \n            Ваше имя\n            Телефон\n            Email необязательно\n    ",
           "tag": "form",
           "attrs": {},
           "originalAttrs": {},
@@ -9006,7 +9006,7 @@
         },
         {
           "id": "contacts-e92",
-          "label": "h2: Как с вами связаться?",
+          "label": "h2: Контактные данные",
           "tag": "h2",
           "attrs": {},
           "originalAttrs": {},
@@ -9031,7 +9031,7 @@
         },
         {
           "id": "contacts-e93",
-          "label": "cms-copy: Как с вами связаться?",
+          "label": "cms-copy: Контактные данные",
           "tag": "cms-copy",
           "attrs": {},
           "visible": true,
@@ -9052,8 +9052,8 @@
             "gap": "",
             "gridTemplateColumns": ""
           },
-          "text": "Как с вами связаться?",
-          "original": "Как с вами связаться?"
+          "text": "Контактные данные",
+          "original": "Контактные данные"
         },
         {
           "id": "contacts-e89",
@@ -9139,13 +9139,13 @@
             "required": true,
             "maxlength": "120",
             "autocomplete": "name",
-            "placeholder": "Как к вам обращаться"
+            "placeholder": ""
           },
           "originalAttrs": {
             "required": true,
             "maxlength": "120",
             "autocomplete": "name",
-            "placeholder": "Как к вам обращаться"
+            "placeholder": ""
           },
           "visible": true,
           "order": null,
@@ -9225,13 +9225,13 @@
             "required": true,
             "maxlength": "40",
             "autocomplete": "tel",
-            "placeholder": "+7 (___) ___-__-__"
+            "placeholder": ""
           },
           "originalAttrs": {
             "required": true,
             "maxlength": "40",
             "autocomplete": "tel",
-            "placeholder": "+7 (___) ___-__-__"
+            "placeholder": ""
           },
           "visible": true,
           "order": null,
@@ -9361,12 +9361,12 @@
           "attrs": {
             "maxlength": "200",
             "autocomplete": "email",
-            "placeholder": "mail@company.ru"
+            "placeholder": ""
           },
           "originalAttrs": {
             "maxlength": "200",
             "autocomplete": "email",
-            "placeholder": "mail@company.ru"
+            "placeholder": ""
           },
           "visible": true,
           "order": null,
@@ -9829,11 +9829,11 @@
           "tag": "input",
           "attrs": {
             "maxlength": "180",
-            "placeholder": "Например, город и улица"
+            "placeholder": ""
           },
           "originalAttrs": {
             "maxlength": "180",
-            "placeholder": "Например, город и улица"
+            "placeholder": ""
           },
           "visible": true,
           "order": null,
@@ -9959,7 +9959,7 @@
         },
         {
           "id": "contacts-e94",
-          "label": "label: Какой объект?",
+          "label": "label: Название объекта",
           "tag": "label",
           "attrs": {},
           "originalAttrs": {},
@@ -9984,7 +9984,7 @@
         },
         {
           "id": "contacts-e95",
-          "label": "cms-copy: Какой объект?",
+          "label": "cms-copy: Название объекта",
           "tag": "cms-copy",
           "attrs": {},
           "visible": true,
@@ -10005,8 +10005,8 @@
             "gap": "",
             "gridTemplateColumns": ""
           },
-          "text": "Какой объект?",
-          "original": "Какой объект?"
+          "text": "Название объекта",
+          "original": "Название объекта"
         },
         {
           "id": "contacts-e96",
@@ -10014,11 +10014,11 @@
           "tag": "input",
           "attrs": {
             "maxlength": "150",
-            "placeholder": "Например, школьный двор"
+            "placeholder": ""
           },
           "originalAttrs": {
             "maxlength": "150",
-            "placeholder": "Например, школьный двор"
+            "placeholder": ""
           },
           "visible": true,
           "order": null,
@@ -10041,7 +10041,7 @@
         },
         {
           "id": "contacts-e73",
-          "label": "fieldset: Что нужно сделать?\n            \n              Нанести впервые\n              Обновить\n              Изменить сх",
+          "label": "fieldset: Вид работ\n            \n              Нанести впервые\n              Обновить\n              Изменить сх",
           "tag": "fieldset",
           "attrs": {},
           "originalAttrs": {},
@@ -10066,7 +10066,7 @@
         },
         {
           "id": "contacts-e74",
-          "label": "legend: Что нужно сделать?",
+          "label": "legend: Вид работ",
           "tag": "legend",
           "attrs": {},
           "originalAttrs": {},
@@ -10091,7 +10091,7 @@
         },
         {
           "id": "contacts-e75",
-          "label": "cms-copy: Что нужно сделать?",
+          "label": "cms-copy: Вид работ",
           "tag": "cms-copy",
           "attrs": {},
           "visible": true,
@@ -10112,8 +10112,8 @@
             "gap": "",
             "gridTemplateColumns": ""
           },
-          "text": "Что нужно сделать?",
-          "original": "Что нужно сделать?"
+          "text": "Вид работ",
+          "original": "Вид работ"
         },
         {
           "id": "contacts-e76",
@@ -10501,12 +10501,12 @@
           "attrs": {
             "maxlength": "4000",
             "rows": "2",
-            "placeholder": "Например, въезд должен оставаться открытым"
+            "placeholder": ""
           },
           "originalAttrs": {
             "maxlength": "4000",
             "rows": "2",
-            "placeholder": "Например, въезд должен оставаться открытым"
+            "placeholder": ""
           },
           "visible": true,
           "order": null,
@@ -10864,7 +10864,7 @@
         },
         {
           "id": "contacts-e23",
-          "label": "cms-copy: Снимите площадку целиком и покрытие вблизи. Если фото нет, обсудим всё по телефону.",
+          "label": "Описание",
           "tag": "cms-copy",
           "attrs": {},
           "visible": true,
@@ -10885,8 +10885,8 @@
             "gap": "",
             "gridTemplateColumns": ""
           },
-          "text": "Если прикладываете фото, снимите площадку целиком и покрытие вблизи.",
-          "original": "Если прикладываете фото, снимите площадку целиком и покрытие вблизи."
+          "text": "",
+          "original": ""
         },
         {
           "id": "contacts-e17",
@@ -13239,7 +13239,7 @@
         },
         {
           "id": "service-e50",
-          "label": "div: ЦенаПримерную цену можно узнать в калькуляторе.Итоговую цену согласуем после осмотра или оценки по фото.",
+          "label": "div: ЦенаПо расчётуИтоговую цену согласуем после осмотра или оценки по фото.",
           "tag": "div",
           "attrs": {},
           "originalAttrs": {},
@@ -13315,7 +13315,7 @@
         },
         {
           "id": "service-e53",
-          "label": "p: Примерную цену можно узнать в калькуляторе.",
+          "label": "p: По расчёту",
           "tag": "p",
           "attrs": {},
           "originalAttrs": {},
@@ -13340,7 +13340,7 @@
         },
         {
           "id": "service-e54",
-          "label": "cms-copy: Примерную цену можно узнать в калькуляторе.",
+          "label": "cms-copy: По расчёту",
           "tag": "cms-copy",
           "attrs": {},
           "visible": true,
@@ -13361,8 +13361,8 @@
             "gap": "",
             "gridTemplateColumns": ""
           },
-          "text": "Примерную цену можно узнать в калькуляторе.",
-          "original": "Примерную цену можно узнать в калькуляторе."
+          "text": "По расчёту",
+          "original": "По расчёту"
         },
         {
           "id": "service-e55",
@@ -15275,7 +15275,7 @@
     "openMenu": "Открыть меню",
     "closeMenu": "Закрыть меню",
     "menu": "Меню",
-    "contactAside": "Какие фото пригодятся",
+    "contactAside": "Расчёт стоимости",
     "closeGallery": "Закрыть галерею",
     "previousPhoto": "Предыдущее фото",
     "nextPhoto": "Следующее фото",

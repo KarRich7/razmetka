@@ -44,3 +44,41 @@ test('default gallery upgrades once and preserves owner changes',t=>{
   set('cms',old);
   assert.deepEqual(open().gallery.items,old.gallery.items);
 });
+
+test('gallery groups persist with photos and validate references',t=>{
+  const db=new DatabaseSync(':memory:');
+  t.after(()=>db.close());
+  const data=new Map();
+  const get=k=>structuredClone(data.get(k)??null),set=(k,v)=>data.set(k,structuredClone(v));
+  const store=createCMSStore({db,get,set,root});
+  const {cms,revision}=store.read();
+  const {gallery}=cms;
+  gallery.groups=[
+    {id:'group-a',title:'Работы',parent:'warehouse',album:false},
+    {id:'group-b',title:'Новые работы',parent:'',album:true}
+  ];
+  gallery.items[0].groupIds=['group-a','group-b'];
+  gallery.items[1].groupIds=['group-b'];
+  gallery.items.reverse();
+  store.save(cms,revision);
+  assert.deepEqual(store.read().cms.gallery,gallery);
+  for(const ids of [['missing'],['group-b','group-b'],'group-a']){
+    gallery.items[0].groupIds=ids;
+    assert.throws(()=>validateCMS(cms));
+  }
+  delete gallery.items[0].groupIds;
+  gallery.groups[1].parent='missing-category';
+  assert.throws(()=>validateCMS(cms));
+  gallery.groups[1].parent='';
+  gallery.groups[1].id='group-a';
+  assert.throws(()=>validateCMS(cms));
+});
+
+test('default form fields omit examples in templates and site settings',()=>{
+  const seed=JSON.parse(read('public/cms-seed.json'));
+  for(const page of ['home','contacts','calculator']){
+    for(const field of seed.pages[page].elements)assert.ok(!field.attrs?.placeholder);
+    assert.doesNotMatch(read('public/'+(page==='home'?'index':page)+'.html'),/placeholder=|Например,/i);
+  }
+  assert.doesNotMatch(read('public/admin.html'),/Например,/i);
+});

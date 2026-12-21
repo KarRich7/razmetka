@@ -40,6 +40,12 @@ const connect=()=>connectOwner('github'+'_pat_'+'test');
 const first=await connect(),second=await connect();
 const draft=await (await first('cms','GET')).json();
 draft.cms.calculator=rule;
+draft.cms.gallery.groups=[
+  {id:'group-one',title:'Паркинг',parent:'underground',album:true},
+  {id:'group-two',title:'Новые объекты',parent:'',album:false}
+];
+draft.cms.gallery.items[0].groupIds=['group-one','group-two'];
+draft.cms.gallery.items[1].groupIds=['group-one'];
 draft.cms.pages.home.elements.find(x=>x.id==='home-e49').text='Новый текст';
 draft.cms.socials[0].url='https://www.avito.ru/example';
 await first('cms','PUT',draft);

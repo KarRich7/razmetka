@@ -10,7 +10,7 @@
   const escapeHTML = window.escapeSiteHTML;
   const storageKey='razmetka59-calculation';
   const otherObject='Другое';
-  const idle='Укажите объём';
+  const idle='— ₽';
   let data={settings:{},prices:[]}, config=null, current=null, showingExample=false;
   const message=(key,fallback)=>config?.messages?.[key] ?? data.cms?.labels?.[key] ?? fallback;
   function money(value){try{return new Intl.NumberFormat(config?.locale || 'ru-RU',{style:'currency',currency:config?.currency || 'RUB',maximumFractionDigits:Number(config?.precision)||0}).format(value);}catch{return `${new Intl.NumberFormat('ru-RU').format(value)} ₽`;}}
