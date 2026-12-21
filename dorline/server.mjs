@@ -168,7 +168,7 @@ const publicRoot = resolve(root,'public');
 const server = http.createServer(async (req,res)=>{
  try {
   const url = new URL(req.url, 'http://localhost'); const path = url.pathname; const method=req.method;
-  res.setHeader('X-Frame-Options',path === '/motion.html' ? 'SAMEORIGIN' : 'DENY'); res.setHeader('Referrer-Policy','strict-origin-when-cross-origin');
+  res.setHeader('X-Frame-Options',path === '/motion.html' || (url.searchParams.get('preview')==='live' && /^\/(?:index\.html|services\.html|projects\.html|calculator\.html|contacts\.html|articles\.html|service\.html|page\.html)?$/.test(path)) ? 'SAMEORIGIN' : 'DENY'); res.setHeader('Referrer-Policy','strict-origin-when-cross-origin');
   if (path.startsWith('/api/')) {
    const ip=req.socket.remoteAddress || 'unknown';
    if (limited('all:'+ip,300,60000)) return reply(res,429,{error:'Слишком много запросов'});

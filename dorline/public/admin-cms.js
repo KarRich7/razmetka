@@ -33,6 +33,25 @@
       ...Object.fromEntries((cms.customPages||[]).map(s=>['/page.html?slug='+s.slug,s.title])),
       '/calculator.html?example=parking#calc-result':'Пример расчёта','/calculator.html?object=underground':'Подземный паркинг'};
   }
+  Object.assign(labels,{sport:'Спортплощадки',playground:'Детские площадки',stencils:'Трафареты'});
+  const live=window.createLiveEditor?.({
+    pageLinks,pageNames,
+    draft:()=>cms,
+    select(target,path){
+      page=target;
+      search='';
+      currentTab=path?.[0]==='navigation'?'pages':path?.[0]==='pages' || !path?'elements':path[0];
+      if(path)for(let i=1;i<path.length;i++)opened.add(JSON.stringify(path.slice(0,i)));
+      render();
+      if(!path)return;
+      const field=editor.querySelector('[data-cms-path="'+CSS.escape(JSON.stringify(path))+'"]');
+      if(!field)return;
+      $('#cms-tabs [aria-selected=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});
+      field.focus({preventScroll:true});
+      field.scrollIntoView({block:'nearest',inline:'nearest'});
+      if(field.matches('textarea,input[type=text]'))field.select();
+    }
+  });
   const hiddenCopy=new Set(['home-e3','home-e8','home-e37','home-e47','home-e69','home-e134','home-e82','home-e95']);
   function pageEditor(elements){
     const groups=new Map();
@@ -56,6 +75,7 @@
   let saved=null;
   function checkpoint(){
     saved=structuredClone(cms);
+    live?.invalidate();
     dirty=false;
     $('#cms-review').hidden=true;
   }
@@ -102,11 +122,11 @@
   }
   $('#cms-preview').addEventListener('click',()=>{
     if(!cms)return;
-    const target=currentTab==='elements'?page:({services:'services',calculator:'calculator',gallery:'projects',articles:'articles',forms:'contacts',projects:'projects'})[currentTab] || 'home';
+    const target=live?.target() || (currentTab==='elements'?page:({services:'services',calculator:'calculator',gallery:'projects',articles:'articles',forms:'contacts',projects:'projects'})[currentTab] || 'home');
     const key='preview-'+crypto.randomUUID();
     try{
       sessionStorage.setItem(key,JSON.stringify(cms));
-      const url=new URL(pageLinks[target],location.origin);
+      const url=new URL(live?.href() || pageLinks[target],location.origin);
       if(target==='calculator' && saved && JSON.stringify(cms.calculator.underground)!==JSON.stringify(saved.calculator.underground))url.searchParams.set('object','underground');
       url.searchParams.set('preview',key);
       const child=window.open(url.href,'_blank');
@@ -118,7 +138,7 @@
   function valueAt(path) { return path.reduce((object,key) => object?.[key], cms); }
   function assign(path, value) { if(path.some(k=>['__proto__','constructor','prototype'].includes(String(k))))throw Error('Недопустимое имя поля');const parent=valueAt(path.slice(0,-1));parent[path.at(-1)]=value; }
   function setStatus(message, kind='') { const node=$('#cms-status');node.textContent=message;node.className='cms-status'+(kind?' is-'+kind:''); }
-  function setDirty() { dirty=review();$('#cms-save').disabled=busy || !dirty;setStatus(dirty?'Черновик':'Изменений нет',dirty?'dirty':''); }
+  function setDirty(path) { dirty=review();$('#cms-save').disabled=busy || !dirty;setStatus(dirty?'Черновик':'Изменений нет',dirty?'dirty':'');live?.update(path); }
   async function request(url, options={}) {
     const response=await (window.adminFetch || fetch)(url,{credentials:'same-origin',...options,headers:{...(options.body?{'Content-Type':'application/json'}:{}),...options.headers}});
     let result={};try{result=await response.json();}catch{}
@@ -190,7 +210,7 @@
       }
       if(key==='mode' && path[0]==='gallery')choices={auto:'Автоматически',projects:'Реальные проекты',custom:'Своя галерея',examples:'Иллюстративные примеры'};
       if(key==='category' && path[0]==='gallery'){
-        choices={...cms.categories,sport:'Спортплощадки',other:cms.categories?.other || 'Другие объекты'};
+        choices={sport:'Спортплощадки',...cms.categories,other:cms.categories?.other || 'Другие объекты'};
         if(!Object.hasOwn(choices,value))choices[value]=value || 'Без категории';
       }
       if(key==='mode' && path[0]==='calculator')choices={fixed:'Фиксированная сумма',perArea:'За м²',perPlace:'За машиноместо',perUnit:'За единицу объёма',percent:'Процент',multiplier:'Множитель'};
@@ -204,7 +224,7 @@
   function detailsHTML(value,path,title,item=false,index=0) {
     const pathString=JSON.stringify(path), isOpen=opened.has(pathString);
     const muted = value && typeof value==='object' && (value.enabled===false || value.visible===false);
-    return `<details class="${item?'cms-item':'cms-object'}" data-cms-details="${esc(pathString)}"${isOpen?' open':''}><summary>${value?.image && previewURL(value.image)?'<img class="cms-thumb" loading="lazy" alt="" src="'+esc(previewURL(value.image))+'">':''}<span data-cms-heading>${esc(title)}</span>${muted?'<small>скрыто</small>':''}</summary><div class="${item?'cms-item-body':'cms-object-body'}" data-cms-lazy="${esc(pathString)}">${isOpen?contentsHTML(value,path,item,index):''}</div></details>`;
+    return `<details class="${item?'cms-item':'cms-object'}" data-cms-details="${esc(pathString)}"${isOpen?' open':''}><summary>${value?.image && previewURL(value.image)?'<img class="cms-thumb" loading="lazy" alt="" src="'+esc(previewURL(value.image).replace(/(\/gallery\/work-[a-z-]+)\.webp$/,'$1-720.webp'))+'">':''}<span data-cms-heading>${esc(title)}</span>${muted?'<small>скрыто</small>':''}</summary><div class="${item?'cms-item-body':'cms-object-body'}" data-cms-lazy="${esc(pathString)}">${isOpen?contentsHTML(value,path,item,index):''}</div></details>`;
   }
   function branchHTML(value,path,key,heading=true) {
     if(Array.isArray(value)){
@@ -259,6 +279,7 @@
   }
   function render() {
     if(!cms)return;
+    live?.show(currentTab,page);
     renderTabs();toolbar.innerHTML='';editor.innerHTML='';
     if(currentTab==='pages'){
       editor.innerHTML+=group('navigation','Меню и ссылки');
@@ -327,7 +348,7 @@
       const url=result.media?.url || result.url;if(!url)throw Error('Сервер не вернул адрес изображения.');
       if(cms!==draft || valueAt(path.slice(0,-1))!==parent || valueAt(path)!==previous)throw Error('Поле изменилось во время загрузки. Выберите файл ещё раз.');
       assign(path,url);const field=container.querySelector('[data-cms-path]');if(field)field.value=url;updateImagePreview(container,url);
-      message.textContent='Фото добавлено в черновик.';setDirty();
+      message.textContent='Фото добавлено в черновик.';setDirty(path);
     }catch(error){message.textContent=error.message || 'Не удалось загрузить изображение.';setStatus(message.textContent,'error');}
     finally{input.value='';input.disabled=false;busy=false;$('#cms-save').disabled=!loaded || !dirty;}
   }
@@ -339,7 +360,7 @@
         if(!url){field.value=valueAt(path);return;}
         value=url.trim();
       }
-      assign(path,value);setDirty();
+      assign(path,value);setDirty(path);
       const heading=field.closest?.('details')?.querySelector('[data-cms-heading]');
       if(heading && ['text','label','title','question'].includes(path.at(-1)))heading.textContent=value || 'Без названия';
       field.closest?.('.cms-field')?.classList.toggle('is-changed',path.reduce((v,k)=>v?.[k],saved)!==value);
@@ -366,6 +387,7 @@
       currentTab=tab.dataset.cmsTab;
       render();
       const selected=$('#cms-tabs [aria-selected=true]');
+      const workspace=$('.cms-workspace');if(workspace)workspace.scrollTop=0;
       selected?.focus?.({preventScroll:true});
       selected?.scrollIntoView?.({block:'nearest',inline:'nearest'});
       return;

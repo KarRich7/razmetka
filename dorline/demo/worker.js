@@ -1,4 +1,4 @@
-import {adminRoute,decodeFile,json,hydrate,raw,repo,branch,decode} from './shared.js';
+import {decodeFile,json,hydrate,raw,repo,branch,decode} from './shared.js';
 import {failure} from './demo-validation.js';
 const base = new URL(self.registration.scope);
 const stamp = () => new Date().toISOString();
@@ -156,40 +156,22 @@ async function respond(request, url, path) {
     if(path==='api/public'||path==='api/version'||path==='page.html')await sync();
     if (!path.startsWith('api/')) {
       const available = await transact(false, (state,_,shared) => {
-        if(!(state.local && state.session>Date.now()))state=shared();
+        state=shared();
         return path==='page.html'?state.cms.customPages?.some(page=>page.enabled!==false && page.slug===url.searchParams.get('slug')):state.cms.pages[pages[path]]?.enabled!==false;
       });
       if (available) return fetch(request);
       return Response.redirect(new URL('404.html', base), 302);
     }
+    if(path.startsWith('api/admin/'))return json({error:'Войдите как владелец.'},401);
     const data = ['POST','PUT','PATCH'].includes(method) && request.body ? await request.json() : {};
     return await transact(method !== 'GET', (state, blobs, shared) => {
-      const local=state.local && state.session>Date.now();
-      if(path==='api/admin/login' && !state.local){
-        const site=shared();
-        if(state.revision===1 && !state.media.length && !state.projects.length)Object.assign(state,site);
-        state.local=true;
-      }
-      if(path==='api/admin/logout')state.local=false;
-      if(path==='api/version')return json({version:local?'local-'+state.revision:state.published?.version || 1});
-      if(!local && path==='api/public')state=shared();
+      if(path==='api/version')return json({version:state.published?.version || 1});
+      if(path==='api/public')state=shared();
       if (path === 'api/public' && method === 'GET') return json({
-        demo: true, version: local?'local-'+state.revision:state.version, settings: state.settings, prices: state.prices, projects: active(state.projects),
+        demo: true, version: state.version, settings: state.settings, prices: state.prices, projects: active(state.projects),
         cms: state.cms, services: active(state.cms.services), faq: active(state.cms.faq)
       });
-      if (path === 'api/leads' && method === 'POST') return addLead(local?state:{...state,cms:shared().cms}, blobs, data);
-      if (path.startsWith('api/admin/files/') && method === 'GET') {
-        if (state.session <= Date.now()) failure('Войдите в демо-админку.', 401);
-        const id = path.slice('api/admin/files/'.length);
-        const file = state.leads.flatMap(lead => lead.files).find(item => item.id === id);
-        if (!file) failure('Файл не найден.', 404);
-        return readBlob(blobs, id, {
-          'Content-Type': 'application/octet-stream',
-          'Content-Disposition': "attachment; filename*=UTF-8''" + encodeURIComponent(file.name),
-          'X-Content-Type-Options': 'nosniff'
-        });
-      }
-      if (path.startsWith('api/admin/')) return adminRoute(state, blobs, method, path.slice(10), data);
+      if (path === 'api/leads' && method === 'POST') return addLead({...state,cms:shared().cms}, blobs, data);
       return json({ error: 'Маршрут не найден.' }, 404);
     });
   } catch (error) {

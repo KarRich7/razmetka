@@ -76,6 +76,7 @@ export function createCMSStore({db,get,set,root}) {
   const currentArticles=new Map(initial.articles.map(item=>[item.id,item]));
   const previousTheme={ink:'#202521',muted:'#666d66',accent:'#f2d32a',background:'#f6f7f4',baseFontSize:15,radius:8,headerHeight:92,mobileHeaderHeight:74,tabletHeaderHeight:78,heroHeight:570,heroRadius:18};
   const refreshDefaults=cms=>{
+    const migrateGallery = !Object.hasOwn(cms.categories || {},'playground');
     mergeMissing(cms,initial);
     updateDefaultFields(cms.brand,{footerText:'Разметка краской: парковки, склады, предприятия.',footerNote:'Стоимость и условия уточняем по объекту.'},initial.brand);
     updateDefaultFields(cms.theme,previousTheme,initial.theme);
@@ -93,6 +94,10 @@ export function createCMSStore({db,get,set,root}) {
     const categories = new Map(initial.gallery.items.map(item => [item.image, item.category]));
     for (const photo of cms.gallery.items || []) {
       if (photo.category === undefined && categories.get(photo.image)) photo.category = categories.get(photo.image);
+    }
+    if(migrateGallery){
+      const oldGallery = initial.gallery.items.filter(item=>!item.image.startsWith('/gallery/work-'));
+      updateDefaultFields(cms.gallery,{items:oldGallery},initial.gallery);
     }
     if(Array.isArray(cms.calculator.objects))cms.calculator.objects=cms.calculator.objects.map(name=>name==='Закрытый паркинг'?'Подземный паркинг':name);
     const savedPlaces = cms.calculator.units?.find(unit=>unit.id==='places');

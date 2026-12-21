@@ -14986,6 +14986,188 @@
     "note": "Фото с объектов.",
     "items": [
       {
+        "image": "/gallery/work-garage-lane.webp",
+        "title": "Навигация в подземном паркинге",
+        "description": "Стрелка на полу и контрастные полосы на колоннах.",
+        "enabled": true,
+        "category": "underground"
+      },
+      {
+        "image": "/gallery/work-crossings.webp",
+        "title": "Пешеходные переходы на складе",
+        "description": "Маршруты пешеходов, стоп-линии и проезды для погрузчиков.",
+        "enabled": true,
+        "category": "warehouse"
+      },
+      {
+        "image": "/gallery/work-basketball.webp",
+        "title": "Баскетбольная площадка",
+        "description": "Белые и жёлтые линии на резиновом покрытии.",
+        "enabled": true,
+        "category": "sport"
+      },
+      {
+        "image": "/gallery/work-store-bays.webp",
+        "title": "Парковка у магазина",
+        "description": "Ряд машиномест и место для водителей с инвалидностью.",
+        "enabled": true,
+        "category": "parking"
+      },
+      {
+        "image": "/gallery/work-pine-crossing.webp",
+        "title": "Переход у соснового леса",
+        "description": "Белая зебра через боковой проезд.",
+        "enabled": true,
+        "category": "roads"
+      },
+      {
+        "image": "/gallery/work-hopscotch.webp",
+        "title": "Классики во дворе",
+        "description": "Игровая дорожка между горкой и качелями.",
+        "enabled": true,
+        "category": "playground"
+      },
+      {
+        "image": "/gallery/work-auto-logo.webp",
+        "title": "Логотип на асфальте",
+        "description": "Трафаретная надпись «Кинг Авто» со стрелкой.",
+        "enabled": true,
+        "category": "stencils"
+      },
+      {
+        "image": "/gallery/work-sunset-bays.webp",
+        "title": "Открытая стоянка",
+        "description": "Белые линии с Т-образными окончаниями вдоль проезда.",
+        "enabled": true,
+        "category": "parking"
+      },
+      {
+        "image": "/gallery/work-garage-arrow.webp",
+        "title": "Указатели в паркинге",
+        "description": "Направление движения и номера машиномест на бетонном полу.",
+        "enabled": true,
+        "category": "underground"
+      },
+      {
+        "image": "/gallery/work-jump-scale.webp",
+        "title": "Шкала для прыжков",
+        "description": "Метровые отметки и деления на зелёном покрытии.",
+        "enabled": true,
+        "category": "sport"
+      },
+      {
+        "image": "/gallery/work-aisle.webp",
+        "title": "Проезд между паллетами",
+        "description": "Стрелки встречных направлений в складском проходе.",
+        "enabled": true,
+        "category": "warehouse"
+      },
+      {
+        "image": "/gallery/work-fuel-station.webp",
+        "title": "Переход на АЗС",
+        "description": "Шахматная разметка пешеходного маршрута и стрелка на проезде.",
+        "enabled": true,
+        "category": "roads"
+      },
+      {
+        "image": "/gallery/work-yellow-grid.webp",
+        "title": "Зона у тротуара",
+        "description": "Жёлтая сетка вдоль бордюра во дворе жилого дома.",
+        "enabled": true,
+        "category": "parking"
+      },
+      {
+        "image": "/gallery/work-play-path.webp",
+        "title": "Дорожки на детской площадке",
+        "description": "Белые контуры между игровыми зонами.",
+        "enabled": true,
+        "category": "playground"
+      },
+      {
+        "image": "/gallery/work-garage-numbers.webp",
+        "title": "Нумерация машиномест",
+        "description": "Места 115 и 116 с чёрной разметкой и колёсными упорами.",
+        "enabled": true,
+        "category": "underground"
+      },
+      {
+        "image": "/gallery/work-restaurant-lane.webp",
+        "title": "Проезд у ресторана",
+        "description": "Переход, стоп-линия и штриховка вдоль островка.",
+        "enabled": true,
+        "category": "roads"
+      },
+      {
+        "image": "/gallery/work-portrait-stencil.webp",
+        "title": "Рисунок по трафарету",
+        "description": "Портрет и надпись «Делай по своему» на асфальте.",
+        "enabled": true,
+        "category": "stencils"
+      },
+      {
+        "image": "/gallery/work-gym-floor.webp",
+        "title": "Разметка спортзала",
+        "description": "Центральный круг и границы поля на деревянном полу.",
+        "enabled": true,
+        "category": "sport"
+      },
+      {
+        "image": "/gallery/work-red-signs.webp",
+        "title": "Парковка перед входом",
+        "description": "Знаки на асфальте и жёлтая штриховка у лестницы.",
+        "enabled": true,
+        "category": "parking"
+      },
+      {
+        "image": "/gallery/work-walkway.webp",
+        "title": "Пешеходная дорожка",
+        "description": "Пиктограммы пешеходов и стрелка на выезде со двора.",
+        "enabled": true,
+        "category": "roads"
+      },
+      {
+        "image": "/gallery/work-checker-track.webp",
+        "title": "Дорожка с шахматным узором",
+        "description": "Белые и жёлтые квадраты на асфальте вдоль улицы.",
+        "enabled": true,
+        "category": "playground"
+      },
+      {
+        "image": "/gallery/work-accessible-bays.webp",
+        "title": "Парковка у торгового центра",
+        "description": "Специальные места с пиктограммами и пешеходный переход.",
+        "enabled": true,
+        "category": "parking"
+      },
+      {
+        "image": "/gallery/work-pickup-turn.webp",
+        "title": "Поворот у окна выдачи",
+        "description": "Стрелка поворота и поперечная линия у терминала заказа.",
+        "enabled": true,
+        "category": "roads"
+      },
+      {
+        "image": "/gallery/work-yard-game.webp",
+        "title": "Игровая сетка во дворе",
+        "description": "Поле с ячейками, кругами и поперечными отметками.",
+        "enabled": true,
+        "category": "playground"
+      },
+      {
+        "image": "/gallery/work-courtyard-hatch.webp",
+        "title": "Дворовая парковка",
+        "description": "Диагональная штриховка двух участков между парковочными местами.",
+        "enabled": true,
+        "category": "parking"
+      },
+      {
+        "image": "/gallery/work-gate-hatching.webp",
+        "title": "Въезд через ворота",
+        "description": "Жёлтая штриховка в зоне открывания створки.",
+        "enabled": true,
+        "category": "roads"
+      },
+      {
         "image": "/gallery/site-open-parking.webp",
         "title": "Открытая парковка",
         "description": "Ряды машиномест перед торговым центром.",
@@ -15123,7 +15305,10 @@
     "roads": "Проезды",
     "warehouse": "Склады",
     "underground": "Паркинги",
-    "other": "Другие объекты"
+    "other": "Другие объекты",
+    "sport": "Спортплощадки",
+    "playground": "Детские площадки",
+    "stencils": "Трафареты"
   },
   "theme": {
     "mobileHeaderHeight": 66,
